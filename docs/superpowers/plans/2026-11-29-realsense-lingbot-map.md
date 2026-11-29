@@ -13,18 +13,20 @@ This capture workflow supplies the room asset for the [Darkstar Robotics project
 ## Scope and acceptance
 
 - First delivery uses a recorded RealSense RGB-D walkthrough of your living room, a loop back to the starting point, and at least three measured distances distributed across the room. Keep all three measurements independent of scale fitting.
-- The Jetson is the capture device. Run LingBot-Map on a compatible CUDA workstation if the Jetson cannot run the pinned stack within memory. Record the Jetson model, RAM, JetPack/CUDA and RealSense model before benchmarking.
+- The Jetson is the capture device. Run LingBot-Map on a compatible CUDA workstation if the Jetson cannot run the pinned stack within memory. The current [perception stack](https://github.com/abelxmendoza/Jetson-RealSense-Perception) documents an Orin Nano and D455. Record the actual RAM and JetPack/CUDA versions with the run.
 - RealmForge receives a decimated room GLB as a visual layer, with editable floor, walls and obstacles. A dedicated close-range capture is planned separately for Omega1’s visual model.
 - Initial acceptance targets are ±5% on the three held-out room distances, a return-pose translation error below 25 cm after a roughly 10 m loop, and a Quest GLB below 50,000 triangles and 10 MiB with textures at most 2048 px per edge. These are proposed pilot targets. Log actual errors and mark any missed target in the run report.
 - Keep the recording, model weights and generated scan assets outside source control. Pin the tested LingBot-Map commit and identify the checkpoint by SHA-256.
 
 ## 1. Establish the RealSense baseline
 
+Reuse the existing D455 depth characterization and tape-measure sheet. The hardware project already plans an RTAB-Map versus LingBot-Map comparison using the same capture and held-out measurements. Keep that comparison and report the existing Open3D replay as an additional baseline. Record which upstream LingBot-Map release features were exercised.
+
 **RobotForge files.** Reuse `tools/realsense_scan.py` and its existing tests. Add `tools/lingbot_map/export_recording.py` and `tests/test_lingbot_recording.py` for the replay handoff.
 
 - [ ] Record a 30–60 second RGB-D walk in librealsense as `walkthrough.bag`. Include three measured spans, the main doorway and the furniture boundaries in view. Log the measured distances, camera settings and the start and end camera poses or mark them physically for the loop check.
 - [ ] Replay with `python3 tools/realsense_scan.py --bag walkthrough.bag --seconds 75 --out baseline.glb`. Choose and log a suitable near/far range for the room using the CLI’s metre-based crop flags. Record duration, frames used, tracking loss and the same three distance errors that will be reported for LingBot-Map.
-- [ ] Add `export_recording(bag: Path, output: Path, sample_hz: float) -> Path`. Export ordered RGB PNGs, aligned depth in metres, source timestamps and color camera intrinsics. Preserve the first eligible frames during playback for reconstruction and record any dropped or unmatched frames. Return the capture manifest path. Start at 5 Hz for the pilot.
+- [ ] Add `export_recording(bag: Path, output: Path, sample_hz: float) -> Path`. Export ordered RGB PNGs, aligned depth in metres, source timestamps and color camera intrinsics. Preserve the first eligible frames during playback for reconstruction and record any dropped or unmatched frames. Return the capture manifest path. Start at 5 Hz for the pilot. For a ROS 2 bag, use a ROS-aware replay exporter that produces the same capture manifest, including relevant transforms. The librealsense replay command above consumes a librealsense recording.
 - [ ] Verify representative timestamped pairs against one real replay. In `pytest -q tests/test_lingbot_recording.py tests/test_realsense_scan.py`, assert the exporter preserves ordering and intrinsics with variable input cadence, rejects missing color/depth streams with an actionable message, and leaves no completed manifest for a partial export.
 
 ## 2. Reconstruct, calibrate and package
