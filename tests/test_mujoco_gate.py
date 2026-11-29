@@ -191,3 +191,11 @@ def test_real_g1_ankle_controller_when_cached():
         assert verdicts[case] == "MARGINAL", case
     assert verdicts["limits_tightened_80pct"] == "FAIL"
     assert out["runs"][0]["controller"]["name"] == "ankle"
+
+
+def test_push_impulse_counts_only_executed_steps(tmp_path):
+    path = _write(tmp_path)
+    p = mg.Perturbation("cut", push_n=(50.0, 0.0), push_at_s=1.0, push_s=0.2)
+    rep = mg.gate_report("box", {"mjcf": path}, _fake_manifest(path),
+                         seconds=1.1, perturbation=p)
+    assert rep["measurements"]["push_impulse_ns"] == pytest.approx(5.0)

@@ -239,6 +239,7 @@ def run_stand(model, *, seconds: float = 5.0, keyframe: str = "stand",
     k0 = int(round(push.push_at_s / model.opt.timestep))
     k1 = k0 + max(1, int(round(push.push_s / model.opt.timestep)))
     pushing = any(push.push_n)
+    impulse = 0.0                 # N·s actually delivered by executed steps
     if controller is not None:
         fids = [mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, f) for f in controller.feet]
         aids = [mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_ACTUATOR, a)
@@ -260,7 +261,10 @@ def run_stand(model, *, seconds: float = 5.0, keyframe: str = "stand",
             for a in aids:
                 data.ctrl[a] = ctrl[a] + controller.kp * off + controller.kd * rate
         if pushing:
-            data.xfrc_applied[bid, :2] = push.push_n if k0 <= k < k1 else (0.0, 0.0)
+            on = k0 <= k < k1
+            data.xfrc_applied[bid, :2] = push.push_n if on else (0.0, 0.0)
+            if on:
+                impulse += math.hypot(*push.push_n) * model.opt.timestep
         mujoco.mj_step(model, data)
         if not (np.isfinite(data.qpos).all() and np.isfinite(data.qvel).all()):
             nonfinite_steps += 1
@@ -321,8 +325,7 @@ def run_stand(model, *, seconds: float = 5.0, keyframe: str = "stand",
             "max_limit_excursion_joint": exc_joint if max_exc > 0 else None,
             "total_mass_kg": round(float(model.body_mass.sum()), 6),
             "gravity_m_s2": [round(float(v), 6) for v in model.opt.gravity],
-            "push_impulse_ns": round(math.hypot(*push.push_n) * push.push_s, 6)
-                if pushing and k0 < n else 0.0,
+            "push_impulse_ns": round(impulse, 6),
             "mujoco_warnings": warn,
         },
         "facts": {
