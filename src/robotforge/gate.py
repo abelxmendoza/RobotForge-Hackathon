@@ -167,3 +167,19 @@ def run_provenance(spec_dict: dict, *, gazebo_version: str,
             "robotforge_version": robotforge_version,
             "spec_sha256": spec_sha256(spec_dict),
             "scope": SIM_SCOPE}
+
+
+def sim_provenance(*, simulator: str, simulator_version: str,
+                   max_step_s: float, robotforge_version: str,
+                   inputs: dict, input_sha256: str, scope: str) -> dict:
+    """Provenance for a gate run on a simulator other than Gazebo
+    (run_provenance above stays the Gazebo block, unchanged). The input
+    is a set of pinned model files rather than a RobotForge spec, so it
+    is named by its sources and one hash over their file hashes."""
+    return {"simulator": simulator,
+            "simulator_version": simulator_version,
+            "physics_max_step_s": max_step_s,
+            "robotforge_version": robotforge_version,
+            "inputs": inputs,
+            "input_sha256": input_sha256,
+            "scope": scope}

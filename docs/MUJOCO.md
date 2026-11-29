@@ -1,0 +1,86 @@
+# MuJoCo backend (works on an Apple Silicon Mac)
+
+Gazebo's rendering sensors are unreliable on macOS, so the Mac path is
+MuJoCo plus pure Python. Nothing here touches the Gazebo gate
+(`robotforge run-gate`), which still runs on Linux.
+
+## Setup
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e '.[mujoco]'
+```
+
+Headless runs (everything below) use plain `python`. Only MuJoCo's
+interactive viewer needs `mjpython` on macOS.
+
+## Official model files
+
+`catalog/models/unitree-g1.json` pins the G1's two official
+descriptions: the source repository, the exact commit, the licence (its
+LICENSE file's sha256 and opening lines) and the sha256 of every file.
+
+| | Repository | File | Licence |
+|---|---|---|---|
+| MJCF | google-deepmind/mujoco_menagerie | `unitree_g1/g1.xml` (+ `scene.xml`, 35 meshes) | BSD-3-Clause |
+| URDF | unitreerobotics/unitree_ros | `robots/g1_description/g1_29dof_rev_1_0.urdf` | BSD-3-Clause |
+
+Menagerie's README says its `g1.xml` is derived from unitree_ros's
+`g1_29dof_rev_1_0.xml`, so the URDF of the same revision is pinned as its
+counterpart. The manifest is written by `tools/import_g1_mujoco.py` from
+the files themselves; no number in it is typed by hand. Meshes are not
+committed:
+
+```bash
+robotforge fetch-models unitree-g1     # into ~/.cache/robotforge/models, every sha256 checked
+```
+
+`ROBOTFORGE_MODEL_CACHE` or `--cache` moves the cache. A file whose hash
+does not match is refused.
+
+## Model-literacy check
+
+```bash
+robotforge model-check unitree-g1 --out g1-model-check.json
+```
+
+Lists every difference between the URDF and the MJCF: joints in one file
+only, joint type, limits, effort (URDF `<limit effort>` against the MJCF
+actuator `forcerange`), link masses, fixed links MuJoCo merged or dropped,
+and total mass. Each difference is labelled `rounding` (at most 1e-5,
+same value printed to fewer digits), `substantive` or `structural`.
+A difference is a finding about the published files, not about which one
+matches the hardware. Recorded result: `catalog/model-checks/unitree-g1.json`.
+
+## Stand gate and perturbation sweep
+
+```bash
+robotforge mujoco-gate unitree-g1 --seconds 5 --out g1-stand.json
+robotforge mujoco-gate unitree-g1 --sweep --out g1-sweep.json
+```
+
+The model starts at its own `stand` keyframe and its own position
+actuators hold that keyframe's ctrl. No controller is added and no gain
+is changed. Checks: `finite_state` (no NaN/Inf, no MuJoCo instability
+warning), `stand_height` (pelvis drop), `torso_tilt`, `joint_limits`
+(largest hinge excursion past its range). The report has the Gazebo gate
+report's keys (`spec`, `measurements`, `verdict`, `checks`, `suspects`,
+`provenance`), with `provenance.simulator` = `MuJoCo`.
+
+The thresholds (height 5/10 %, tilt 5/10°, limit excursion 0.5/2°) are
+**proposed, not decided**, and each report says so.
+
+`--sweep` reruns the gate with all masses ×0.8 and ×1.2, all sliding
+friction ×0.3 and ×2, and every hinge range tightened to 80 % about its
+midpoint, and lists which cases fail and why. Recorded result:
+`catalog/model-checks/unitree-g1-mujoco-stand-sweep.json`.
+
+A stand result is evidence beside the Robodex badge, not a gate badge:
+the G1 stays NOT_GATED.
+
+## Viewer (macOS)
+
+```bash
+mjpython -m mujoco.viewer --mjcf "$(robotforge fetch-models unitree-g1 | sed -n 's/^mjcf: \(.*\) (all.*/\1/p')"
+```

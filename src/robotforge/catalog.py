@@ -598,6 +598,9 @@ def format_robot(r: RobotEntry) -> str:
         out.append(f"  license: {prov['license']}")
     if prov.get("note"):
         out.append(f"  note: {prov['note']}")
+    for mf in (prov.get("model_sources") or {}).get("files", []):
+        out.append(f"  official {mf['format']}: {mf['repo']} @ "
+                   f"{mf['commit'][:12]} {mf['file']} ({mf['license']})")
     if r.spec_file:
         out.append(f"  spec file: {r.spec_file}")
     gs = r.gate_status

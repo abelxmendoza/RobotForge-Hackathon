@@ -772,6 +772,12 @@ def render_robot_page(r: RobotEntry) -> str:
                      if prov.get("source_url") else "") + "</span>"]
     if prov.get("license"):
         prov_lines.append(f"<span><strong>License:</strong> {e(str(prov['license']))}</span>")
+    for mf in (prov.get("model_sources") or {}).get("files", []):
+        url = f"{mf['repo']}/blob/{mf['commit']}/{mf['file']}"
+        prov_lines.append(
+            f"<span><strong>Official {e(str(mf['format']))}:</strong> "
+            f'<a href="{e(url)}"><code>{e(str(mf["file"]))}</code></a> '
+            f"@ <code>{e(str(mf['commit'])[:12])}</code> · {e(str(mf['license']))}</span>")
     if r.spec_file:
         prov_lines.append(f'<span><strong>Spec file:</strong> <a href="{REPO_URL}/blob/main/'
                           f'{e(r.spec_file)}"><code>{e(r.spec_file)}</code></a></span>')

@@ -171,6 +171,63 @@ def _print_findings(spec: RobotSpec) -> int:
     return 1 if has_errors(findings) else 0
 
 
+
+def _model_cmd(args) -> int:
+    """fetch-models / model-check / mujoco-gate: official model files,
+    verified against their pinned sha256, then compared or simulated."""
+    from . import model_sources as ms
+    root = Path(args.cache) if args.cache else None
+    try:
+        if args.cmd == "fetch-models":
+            entries = ms.ensure_local(args.robot, root)
+            for key, path in entries.items():
+                print(f"{key}: {path} (all files sha256-verified)")
+            return 0
+        entries = ms.ensure_local(args.robot, root, fetch=False)
+        man = ms.load_manifest(args.robot)
+    except ms.ModelSourceError as exc:
+        print(f"model error: {exc}", file=sys.stderr)
+        return 2
+    if args.cmd == "model-check":
+        from .model_compare import compare_files
+        mjcf_model = entries["mjcf"].parent.parent / man["sources"]["mjcf"].get(
+            "model_file", man["sources"]["mjcf"]["entry"])
+        rep = compare_files(entries["urdf"], mjcf_model)
+        rep["sources"] = {k: {"repo": s["repo"], "commit": s["commit"],
+                              "file": s.get("model_file", s["entry"]),
+                              "licence": s["licence"]["spdx"]}
+                          for k, s in man["sources"].items()}
+        text = json.dumps(rep, indent=2)
+        if args.out:
+            Path(args.out).write_text(text + "\n")
+            print(f"model check written to {args.out}")
+        s = rep["summary"]
+        print(f"{rep['result']}: {s['mismatches']} differences "
+              f"{s['by_size']}", file=sys.stderr if not args.out else sys.stdout)
+        if not args.out:
+            print(text)
+        return 0
+    from . import mujoco_gate as mg
+    try:
+        rep = (mg.sweep(args.robot, entries, man, seconds=args.seconds)
+               if args.sweep else
+               mg.gate_report(args.robot, entries, man, seconds=args.seconds))
+    except (RuntimeError, ValueError) as exc:
+        print(f"mujoco-gate: {exc}", file=sys.stderr)
+        return 2
+    text = json.dumps(rep, indent=2)
+    if args.out:
+        Path(args.out).write_text(text + "\n")
+        print(f"gate report written to {args.out}")
+    else:
+        print(text)
+    if args.sweep:
+        for c in rep["cases"]:
+            print(f"  {c['case']:<24} {c['verdict']:<5} "
+                  f"{', '.join(c['failing_checks'])}", file=sys.stderr)
+        return 0
+    return 0 if rep["verdict"] == "PASS" else 1
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="robotforge")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -398,7 +455,29 @@ def main(argv: list[str] | None = None) -> int:
                     "Workshop (default: $ROBOTFORGE_ROBOTS_DIR; without "
                     "one, only the Robodex is served)")
 
+    fm = sub.add_parser("fetch-models", help="download a robot's pinned "
+                        "official model files into the model cache and check "
+                        "every sha256 (catalog/models/<robot>.json)")
+    fm.add_argument("robot", nargs="?", default="unitree-g1")
+    fm.add_argument("--cache", help="cache folder (default: "
+                    "$ROBOTFORGE_MODEL_CACHE or ~/.cache/robotforge/models)")
+    mk = sub.add_parser("model-check", help="model-literacy check: list every "
+                        "difference between a robot's official URDF and MJCF")
+    mk.add_argument("robot", nargs="?", default="unitree-g1")
+    mk.add_argument("--cache")
+    mk.add_argument("--out", help="write the JSON report here")
+    mg = sub.add_parser("mujoco-gate", help="headless MuJoCo stand gate on "
+                        "the official MJCF (pip install mujoco); --sweep adds "
+                        "mass/friction/joint-limit perturbations")
+    mg.add_argument("robot", nargs="?", default="unitree-g1")
+    mg.add_argument("--seconds", type=float, default=5.0)
+    mg.add_argument("--sweep", action="store_true")
+    mg.add_argument("--cache")
+    mg.add_argument("--out", help="write the JSON report here")
+
     args = p.parse_args(argv)
+    if args.cmd in ("fetch-models", "model-check", "mujoco-gate"):
+        return _model_cmd(args)
     if args.cmd == "mcp":
         from .mcp_server import main as mcp_main
         return mcp_main(args.robots)

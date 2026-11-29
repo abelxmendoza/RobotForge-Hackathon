@@ -17,6 +17,9 @@ dependencies = []
 build123d = ["build123d>=0.9"]
 # Read-only MCP server (`robotforge mcp`). Works with mcp 1.x and 2.x.
 mcp = ["mcp>=1.2"]
+# MuJoCo gate back end (`robotforge mujoco-gate`). Headless runs use plain
+# python; the interactive viewer on macOS needs `mjpython`.
+mujoco = ["mujoco>=3.2"]
 
 [project.scripts]
 robotforge = "robotforge.cli:main"

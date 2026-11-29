@@ -1,0 +1,323 @@
+{
+  "check": "model_literacy",
+  "result": "MISMATCHES",
+  "models": {
+    "urdf": {
+      "name": "g1_29dof_rev_1_0",
+      "moving_joints": 29,
+      "links_with_mass": 35,
+      "total_mass_kg": 33.34114202
+    },
+    "mjcf": {
+      "name": "g1_29dof_rev_1_0",
+      "moving_joints": 29,
+      "bodies_with_mass": 30,
+      "total_mass_kg": 33.341142
+    }
+  },
+  "summary": {
+    "mismatches": 31,
+    "by_kind": {
+      "joint_effort": 6,
+      "joint_limit_lower": 6,
+      "joint_limit_upper": 6,
+      "link_mass": 7,
+      "link_only_in_urdf": 5,
+      "total_mass": 1
+    },
+    "by_size": {
+      "rounding": 17,
+      "structural": 5,
+      "substantive": 9
+    }
+  },
+  "mismatches": [
+    {
+      "kind": "joint_effort",
+      "subject": "left_ankle_pitch_joint",
+      "urdf": 35.0,
+      "mjcf": 50.0,
+      "size": "substantive",
+      "note": "URDF <limit effort> vs MJCF actuator forcerange"
+    },
+    {
+      "kind": "joint_effort",
+      "subject": "left_ankle_roll_joint",
+      "urdf": 35.0,
+      "mjcf": 50.0,
+      "size": "substantive",
+      "note": "URDF <limit effort> vs MJCF actuator forcerange"
+    },
+    {
+      "kind": "joint_limit_lower",
+      "subject": "left_wrist_pitch_joint",
+      "urdf": -1.614429558,
+      "mjcf": -1.61443,
+      "size": "rounding"
+    },
+    {
+      "kind": "joint_limit_upper",
+      "subject": "left_wrist_pitch_joint",
+      "urdf": 1.614429558,
+      "mjcf": 1.61443,
+      "size": "rounding"
+    },
+    {
+      "kind": "joint_limit_lower",
+      "subject": "left_wrist_roll_joint",
+      "urdf": -1.972222054,
+      "mjcf": -1.97222,
+      "size": "rounding"
+    },
+    {
+      "kind": "joint_limit_upper",
+      "subject": "left_wrist_roll_joint",
+      "urdf": 1.972222054,
+      "mjcf": 1.97222,
+      "size": "rounding"
+    },
+    {
+      "kind": "joint_limit_lower",
+      "subject": "left_wrist_yaw_joint",
+      "urdf": -1.614429558,
+      "mjcf": -1.61443,
+      "size": "rounding"
+    },
+    {
+      "kind": "joint_limit_upper",
+      "subject": "left_wrist_yaw_joint",
+      "urdf": 1.614429558,
+      "mjcf": 1.61443,
+      "size": "rounding"
+    },
+    {
+      "kind": "joint_effort",
+      "subject": "right_ankle_pitch_joint",
+      "urdf": 35.0,
+      "mjcf": 50.0,
+      "size": "substantive",
+      "note": "URDF <limit effort> vs MJCF actuator forcerange"
+    },
+    {
+      "kind": "joint_effort",
+      "subject": "right_ankle_roll_joint",
+      "urdf": 35.0,
+      "mjcf": 50.0,
+      "size": "substantive",
+      "note": "URDF <limit effort> vs MJCF actuator forcerange"
+    },
+    {
+      "kind": "joint_limit_lower",
+      "subject": "right_wrist_pitch_joint",
+      "urdf": -1.614429558,
+      "mjcf": -1.61443,
+      "size": "rounding"
+    },
+    {
+      "kind": "joint_limit_upper",
+      "subject": "right_wrist_pitch_joint",
+      "urdf": 1.614429558,
+      "mjcf": 1.61443,
+      "size": "rounding"
+    },
+    {
+      "kind": "joint_limit_lower",
+      "subject": "right_wrist_roll_joint",
+      "urdf": -1.972222054,
+      "mjcf": -1.97222,
+      "size": "rounding"
+    },
+    {
+      "kind": "joint_limit_upper",
+      "subject": "right_wrist_roll_joint",
+      "urdf": 1.972222054,
+      "mjcf": 1.97222,
+      "size": "rounding"
+    },
+    {
+      "kind": "joint_limit_lower",
+      "subject": "right_wrist_yaw_joint",
+      "urdf": -1.614429558,
+      "mjcf": -1.61443,
+      "size": "rounding"
+    },
+    {
+      "kind": "joint_limit_upper",
+      "subject": "right_wrist_yaw_joint",
+      "urdf": 1.614429558,
+      "mjcf": 1.61443,
+      "size": "rounding"
+    },
+    {
+      "kind": "joint_effort",
+      "subject": "waist_pitch_joint",
+      "urdf": 35.0,
+      "mjcf": 50.0,
+      "size": "substantive",
+      "note": "URDF <limit effort> vs MJCF actuator forcerange"
+    },
+    {
+      "kind": "joint_effort",
+      "subject": "waist_roll_joint",
+      "urdf": 35.0,
+      "mjcf": 50.0,
+      "size": "substantive",
+      "note": "URDF <limit effort> vs MJCF actuator forcerange"
+    },
+    {
+      "kind": "link_only_in_urdf",
+      "subject": "head_link",
+      "urdf": 1.036,
+      "mjcf": null,
+      "size": "structural",
+      "note": "fixed to torso_link"
+    },
+    {
+      "kind": "link_only_in_urdf",
+      "subject": "left_rubber_hand",
+      "urdf": 0.17,
+      "mjcf": null,
+      "size": "structural",
+      "note": "fixed to left_wrist_yaw_link"
+    },
+    {
+      "kind": "link_only_in_urdf",
+      "subject": "logo_link",
+      "urdf": 0.001,
+      "mjcf": null,
+      "size": "structural",
+      "note": "fixed to torso_link"
+    },
+    {
+      "kind": "link_only_in_urdf",
+      "subject": "pelvis_contour_link",
+      "urdf": 0.001,
+      "mjcf": null,
+      "size": "structural",
+      "note": "fixed to pelvis"
+    },
+    {
+      "kind": "link_only_in_urdf",
+      "subject": "right_rubber_hand",
+      "urdf": 0.17,
+      "mjcf": null,
+      "size": "structural",
+      "note": "fixed to right_wrist_yaw_link"
+    },
+    {
+      "kind": "link_mass",
+      "subject": "left_wrist_pitch_link",
+      "urdf": 0.48404956,
+      "mjcf": 0.48405,
+      "size": "rounding"
+    },
+    {
+      "kind": "link_mass",
+      "subject": "left_wrist_roll_link",
+      "urdf": 0.08544498,
+      "mjcf": 0.085445,
+      "size": "rounding"
+    },
+    {
+      "kind": "link_mass",
+      "subject": "left_wrist_yaw_link",
+      "urdf": 0.08457647,
+      "mjcf": 0.254576,
+      "size": "substantive"
+    },
+    {
+      "kind": "link_mass",
+      "subject": "right_wrist_pitch_link",
+      "urdf": 0.48404956,
+      "mjcf": 0.48405,
+      "size": "rounding"
+    },
+    {
+      "kind": "link_mass",
+      "subject": "right_wrist_roll_link",
+      "urdf": 0.08544498,
+      "mjcf": 0.085445,
+      "size": "rounding"
+    },
+    {
+      "kind": "link_mass",
+      "subject": "right_wrist_yaw_link",
+      "urdf": 0.08457647,
+      "mjcf": 0.254576,
+      "size": "substantive"
+    },
+    {
+      "kind": "link_mass",
+      "subject": "torso_link",
+      "urdf": 6.78,
+      "mjcf": 7.818,
+      "size": "substantive"
+    },
+    {
+      "kind": "total_mass",
+      "subject": "robot",
+      "urdf": 33.34114202,
+      "mjcf": 33.341142,
+      "size": "rounding",
+      "note": "difference -0.000000 kg (-0.000%)"
+    }
+  ],
+  "fixed_link_merges": [
+    {
+      "parent": "left_wrist_yaw_link",
+      "fixed_children": [
+        "left_rubber_hand"
+      ],
+      "urdf_parent_plus_children_kg": 0.25457647,
+      "mjcf_parent_kg": 0.254576,
+      "merged": true
+    },
+    {
+      "parent": "pelvis",
+      "fixed_children": [
+        "pelvis_contour_link"
+      ],
+      "urdf_parent_plus_children_kg": 3.814,
+      "mjcf_parent_kg": 3.813,
+      "merged": false
+    },
+    {
+      "parent": "right_wrist_yaw_link",
+      "fixed_children": [
+        "right_rubber_hand"
+      ],
+      "urdf_parent_plus_children_kg": 0.25457647,
+      "mjcf_parent_kg": 0.254576,
+      "merged": true
+    },
+    {
+      "parent": "torso_link",
+      "fixed_children": [
+        "logo_link",
+        "head_link"
+      ],
+      "urdf_parent_plus_children_kg": 7.817,
+      "mjcf_parent_kg": 7.818,
+      "merged": false
+    }
+  ],
+  "not_compared": {
+    "urdf_velocity_limits": "29 joints carry a URDF velocity limit; MJCF has no equivalent field"
+  },
+  "tolerance": "listed when values differ by more than 1e-09; differences up to 1e-05 are labelled 'rounding'",
+  "scope": "A comparison of two published files. A mismatch means the files disagree; it does not say which one matches the hardware.",
+  "sources": {
+    "mjcf": {
+      "repo": "https://github.com/google-deepmind/mujoco_menagerie",
+      "commit": "79a68d43c43bf2a2b281495be4c0fe7759506db2",
+      "file": "unitree_g1/g1.xml",
+      "licence": "BSD-3-Clause"
+    },
+    "urdf": {
+      "repo": "https://github.com/unitreerobotics/unitree_ros",
+      "commit": "ed3803887b2690d445b534084df0c50d7507d76a",
+      "file": "robots/g1_description/g1_29dof_rev_1_0.urdf",
+      "licence": "BSD-3-Clause"
+    }
+  }
+}

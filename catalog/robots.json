@@ -434,7 +434,31 @@
         "license": "BSD-3-Clause (unitreerobotics/unitree_ros)",
         "note": "Dimensions, weight, battery and sensors from Unitree's published G1 parameter table (the table lists total DOF options up to 43 with optional arms; the base 29-DOF configuration is what the official g1_29dof URDF models). The URDF's 36 link masses sum to 35.115 kg, grouped in the spec as trunk 12.669 / legs 14.372 / arms 7.038 / head 1.036 kg \u2014 within half a percent of the published ~35 kg. Battery voltage 46.8 V is the 13-string nominal (the table's '13-string lithium battery' and 54 V charger imply it). The internal wiring harness is not publicly documented, so this spec carries no wiring block.",
         "source_name": "unitree_ros \u2014 g1_29dof URDF + Unitree G1 published parameters",
-        "source_url": "https://github.com/unitreerobotics/unitree_ros/blob/master/robots/g1_description/g1_29dof.urdf"
+        "source_url": "https://github.com/unitreerobotics/unitree_ros/blob/master/robots/g1_description/g1_29dof.urdf",
+        "model_sources": {
+          "manifest": "catalog/models/unitree-g1.json",
+          "files": [
+            {
+              "format": "MJCF",
+              "repo": "https://github.com/google-deepmind/mujoco_menagerie",
+              "commit": "79a68d43c43bf2a2b281495be4c0fe7759506db2",
+              "file": "unitree_g1/g1.xml",
+              "license": "BSD-3-Clause",
+              "license_file_sha256": "98335465f43a20b5850e4651db6e74c4aa1e9fc8e8813d38f345178045c0da50"
+            },
+            {
+              "format": "URDF",
+              "repo": "https://github.com/unitreerobotics/unitree_ros",
+              "commit": "ed3803887b2690d445b534084df0c50d7507d76a",
+              "file": "robots/g1_description/g1_29dof_rev_1_0.urdf",
+              "license": "BSD-3-Clause",
+              "license_file_sha256": "84aac59fd3246e3ddc49d1387644e8fcf43b0def4f0b9fe687f372e90446df2d"
+            }
+          ],
+          "model_check_report": "catalog/model-checks/unitree-g1.json",
+          "mujoco_stand_report": "catalog/model-checks/unitree-g1-mujoco-stand-sweep.json",
+          "note": "Pinned 2026-11-29 for the MuJoCo backend; not a gate run. The rev_1_0 files total 33.341 kg (URDF and MJCF agree), not the 35.115 kg of the older g1_29dof URDF this entry's spec was built from. The model check lists 31 differences between the two files, 6 substantive effort limits (35 vs 50 Nm on both ankles' pitch/roll and waist pitch/roll)."
+        }
       },
       "spec_file": "examples/unitree-g1.json",
       "subtype": "Humanoid",
