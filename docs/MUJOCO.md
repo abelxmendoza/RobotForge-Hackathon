@@ -73,8 +73,19 @@ adopted on 2026-11-29; each report carries them and their status.
 
 `--sweep` reruns the gate with all masses ×0.8 and ×1.2, all sliding
 friction ×0.3 and ×2, and every hinge range tightened to 80 % about its
-midpoint, and lists which cases fail and why. Recorded result:
+midpoint. It then disturbs the stand: a 5° slope downhill and uphill
+(gravity tilted by the slope), the downhill slope with friction ×0.3,
+and 0.2 s pushes on the pelvis (50 N forward, 50 N back, 100 N
+sideways). It lists which cases fail and why. Recorded result:
 `catalog/model-checks/unitree-g1-mujoco-stand-sweep.json`.
+
+What the G1 sweep shows: mass and friction changes on flat ground pass,
+but the model falls on a 5° slope either way and under a 50 N, 0.2 s
+push forward or back; a 100 N sideways push tilts it 5.7° (MARGINAL).
+The stand has only the model's position hold on its keyframe, with no
+balance controller, so it rides on the feet's support area alone. It
+tips long before it could slide, which is why friction ×0.3 changes
+nothing. These are findings about that control, not about the hardware.
 
 A stand result is evidence beside the Robodex badge, not a gate badge:
 the G1 stays NOT_GATED.
