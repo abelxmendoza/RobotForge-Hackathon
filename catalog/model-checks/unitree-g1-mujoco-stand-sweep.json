@@ -1,0 +1,608 @@
+{
+  "spec": "unitree-g1",
+  "gate": "mujoco_stand_sweep",
+  "seconds": 5.0,
+  "cases": [
+    {
+      "case": "baseline",
+      "verdict": "PASS",
+      "failing_checks": [],
+      "why": []
+    },
+    {
+      "case": "mass_x0.8",
+      "verdict": "PASS",
+      "failing_checks": [],
+      "why": []
+    },
+    {
+      "case": "mass_x1.2",
+      "verdict": "PASS",
+      "failing_checks": [],
+      "why": []
+    },
+    {
+      "case": "friction_x0.3",
+      "verdict": "PASS",
+      "failing_checks": [],
+      "why": []
+    },
+    {
+      "case": "friction_x2",
+      "verdict": "PASS",
+      "failing_checks": [],
+      "why": []
+    },
+    {
+      "case": "limits_tightened_80pct",
+      "verdict": "FAIL",
+      "failing_checks": [
+        "stand_height",
+        "torso_tilt",
+        "joint_limits"
+      ],
+      "why": [
+        "pelvis fell from 0.79 m to 0.045614 m, tilting 93.086\u00b0",
+        "left_knee_joint went 11.764\u00b0 past its range",
+        "the stand keyframe puts left_knee_joint, right_knee_joint outside the (perturbed) range, so the limit constraint and the clipped position command fight the pose"
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "spec": "unitree-g1",
+      "gate": "mujoco_stand",
+      "perturbation": {
+        "name": "baseline",
+        "mass_scale": 1.0,
+        "friction_scale": 1.0,
+        "limit_scale": 1.0
+      },
+      "control": "model's own actuators commanded to the 'stand' keyframe ctrl; no controller added, no gain changed",
+      "thresholds": {
+        "height_drop_pass_pct": 5.0,
+        "height_drop_fail_pct": 10.0,
+        "tilt_pass_deg": 5.0,
+        "tilt_fail_deg": 10.0,
+        "limit_excursion_pass_deg": 0.5,
+        "limit_excursion_fail_deg": 2.0,
+        "status": "proposed 2026-11-29, not yet decided"
+      },
+      "measurements": {
+        "seconds": 5.0,
+        "steps": 2500,
+        "timestep_s": 0.002,
+        "keyframe": "stand",
+        "base_body": "pelvis",
+        "pelvis_height_start_m": 0.79,
+        "pelvis_height_min_m": 0.79,
+        "pelvis_height_end_m": 0.791614,
+        "horizontal_drift_m": 6.4e-05,
+        "max_tilt_deg": 0.075,
+        "max_limit_excursion_deg": 0.0,
+        "max_limit_excursion_joint": null,
+        "total_mass_kg": 33.341142,
+        "mujoco_warnings": {}
+      },
+      "facts": {
+        "keyframe_joints_outside_range": [],
+        "actuators_at_force_limit": []
+      },
+      "verdict": "PASS",
+      "checks": [
+        {
+          "name": "finite_state",
+          "commanded": 0.0,
+          "measured": 0.0,
+          "error": 0.0,
+          "unit": "non-finite steps",
+          "verdict": "PASS"
+        },
+        {
+          "name": "stand_height",
+          "commanded": 0.79,
+          "measured": 0.79,
+          "error": 0.0,
+          "unit": "%",
+          "verdict": "PASS"
+        },
+        {
+          "name": "torso_tilt",
+          "commanded": 0.0,
+          "measured": 0.075,
+          "error": 0.075,
+          "unit": "deg",
+          "verdict": "PASS"
+        },
+        {
+          "name": "joint_limits",
+          "commanded": 0.0,
+          "measured": 0.0,
+          "error": 0.0,
+          "unit": "deg",
+          "verdict": "PASS"
+        }
+      ],
+      "suspects": [],
+      "why": [],
+      "provenance": {
+        "simulator": "MuJoCo",
+        "simulator_version": "4.0.1",
+        "physics_max_step_s": 0.002,
+        "robotforge_version": "0.1.0",
+        "inputs": {
+          "mjcf": "https://github.com/google-deepmind/mujoco_menagerie@79a68d43c43bf2a2b281495be4c0fe7759506db2/unitree_g1/scene.xml",
+          "licence": "BSD-3-Clause"
+        },
+        "input_sha256": "edde5b145bb675f3afdc8508f1265ff46351398861bfa1a4c097bb447168b875",
+        "scope": "simulated result: the official MJCF held its own standing keyframe under its own actuators in MuJoCo for the stated time; it is not a hardware test and not a walking or balance-recovery test, and the actuator gains are the model file's own"
+      }
+    },
+    {
+      "spec": "unitree-g1",
+      "gate": "mujoco_stand",
+      "perturbation": {
+        "name": "mass_x0.8",
+        "mass_scale": 0.8,
+        "friction_scale": 1.0,
+        "limit_scale": 1.0
+      },
+      "control": "model's own actuators commanded to the 'stand' keyframe ctrl; no controller added, no gain changed",
+      "thresholds": {
+        "height_drop_pass_pct": 5.0,
+        "height_drop_fail_pct": 10.0,
+        "tilt_pass_deg": 5.0,
+        "tilt_fail_deg": 10.0,
+        "limit_excursion_pass_deg": 0.5,
+        "limit_excursion_fail_deg": 2.0,
+        "status": "proposed 2026-11-29, not yet decided"
+      },
+      "measurements": {
+        "seconds": 5.0,
+        "steps": 2500,
+        "timestep_s": 0.002,
+        "keyframe": "stand",
+        "base_body": "pelvis",
+        "pelvis_height_start_m": 0.79,
+        "pelvis_height_min_m": 0.79,
+        "pelvis_height_end_m": 0.791619,
+        "horizontal_drift_m": 0.000207,
+        "max_tilt_deg": 0.079,
+        "max_limit_excursion_deg": 0.0,
+        "max_limit_excursion_joint": null,
+        "total_mass_kg": 26.672914,
+        "mujoco_warnings": {}
+      },
+      "facts": {
+        "keyframe_joints_outside_range": [],
+        "actuators_at_force_limit": []
+      },
+      "verdict": "PASS",
+      "checks": [
+        {
+          "name": "finite_state",
+          "commanded": 0.0,
+          "measured": 0.0,
+          "error": 0.0,
+          "unit": "non-finite steps",
+          "verdict": "PASS"
+        },
+        {
+          "name": "stand_height",
+          "commanded": 0.79,
+          "measured": 0.79,
+          "error": 0.0,
+          "unit": "%",
+          "verdict": "PASS"
+        },
+        {
+          "name": "torso_tilt",
+          "commanded": 0.0,
+          "measured": 0.079,
+          "error": 0.079,
+          "unit": "deg",
+          "verdict": "PASS"
+        },
+        {
+          "name": "joint_limits",
+          "commanded": 0.0,
+          "measured": 0.0,
+          "error": 0.0,
+          "unit": "deg",
+          "verdict": "PASS"
+        }
+      ],
+      "suspects": [],
+      "why": [],
+      "provenance": {
+        "simulator": "MuJoCo",
+        "simulator_version": "4.0.1",
+        "physics_max_step_s": 0.002,
+        "robotforge_version": "0.1.0",
+        "inputs": {
+          "mjcf": "https://github.com/google-deepmind/mujoco_menagerie@79a68d43c43bf2a2b281495be4c0fe7759506db2/unitree_g1/scene.xml",
+          "licence": "BSD-3-Clause"
+        },
+        "input_sha256": "edde5b145bb675f3afdc8508f1265ff46351398861bfa1a4c097bb447168b875",
+        "scope": "simulated result: the official MJCF held its own standing keyframe under its own actuators in MuJoCo for the stated time; it is not a hardware test and not a walking or balance-recovery test, and the actuator gains are the model file's own"
+      }
+    },
+    {
+      "spec": "unitree-g1",
+      "gate": "mujoco_stand",
+      "perturbation": {
+        "name": "mass_x1.2",
+        "mass_scale": 1.2,
+        "friction_scale": 1.0,
+        "limit_scale": 1.0
+      },
+      "control": "model's own actuators commanded to the 'stand' keyframe ctrl; no controller added, no gain changed",
+      "thresholds": {
+        "height_drop_pass_pct": 5.0,
+        "height_drop_fail_pct": 10.0,
+        "tilt_pass_deg": 5.0,
+        "tilt_fail_deg": 10.0,
+        "limit_excursion_pass_deg": 0.5,
+        "limit_excursion_fail_deg": 2.0,
+        "status": "proposed 2026-11-29, not yet decided"
+      },
+      "measurements": {
+        "seconds": 5.0,
+        "steps": 2500,
+        "timestep_s": 0.002,
+        "keyframe": "stand",
+        "base_body": "pelvis",
+        "pelvis_height_start_m": 0.79,
+        "pelvis_height_min_m": 0.79,
+        "pelvis_height_end_m": 0.79161,
+        "horizontal_drift_m": 0.0001,
+        "max_tilt_deg": 0.068,
+        "max_limit_excursion_deg": 0.0,
+        "max_limit_excursion_joint": null,
+        "total_mass_kg": 40.00937,
+        "mujoco_warnings": {}
+      },
+      "facts": {
+        "keyframe_joints_outside_range": [],
+        "actuators_at_force_limit": []
+      },
+      "verdict": "PASS",
+      "checks": [
+        {
+          "name": "finite_state",
+          "commanded": 0.0,
+          "measured": 0.0,
+          "error": 0.0,
+          "unit": "non-finite steps",
+          "verdict": "PASS"
+        },
+        {
+          "name": "stand_height",
+          "commanded": 0.79,
+          "measured": 0.79,
+          "error": 0.0,
+          "unit": "%",
+          "verdict": "PASS"
+        },
+        {
+          "name": "torso_tilt",
+          "commanded": 0.0,
+          "measured": 0.068,
+          "error": 0.068,
+          "unit": "deg",
+          "verdict": "PASS"
+        },
+        {
+          "name": "joint_limits",
+          "commanded": 0.0,
+          "measured": 0.0,
+          "error": 0.0,
+          "unit": "deg",
+          "verdict": "PASS"
+        }
+      ],
+      "suspects": [],
+      "why": [],
+      "provenance": {
+        "simulator": "MuJoCo",
+        "simulator_version": "4.0.1",
+        "physics_max_step_s": 0.002,
+        "robotforge_version": "0.1.0",
+        "inputs": {
+          "mjcf": "https://github.com/google-deepmind/mujoco_menagerie@79a68d43c43bf2a2b281495be4c0fe7759506db2/unitree_g1/scene.xml",
+          "licence": "BSD-3-Clause"
+        },
+        "input_sha256": "edde5b145bb675f3afdc8508f1265ff46351398861bfa1a4c097bb447168b875",
+        "scope": "simulated result: the official MJCF held its own standing keyframe under its own actuators in MuJoCo for the stated time; it is not a hardware test and not a walking or balance-recovery test, and the actuator gains are the model file's own"
+      }
+    },
+    {
+      "spec": "unitree-g1",
+      "gate": "mujoco_stand",
+      "perturbation": {
+        "name": "friction_x0.3",
+        "mass_scale": 1.0,
+        "friction_scale": 0.3,
+        "limit_scale": 1.0
+      },
+      "control": "model's own actuators commanded to the 'stand' keyframe ctrl; no controller added, no gain changed",
+      "thresholds": {
+        "height_drop_pass_pct": 5.0,
+        "height_drop_fail_pct": 10.0,
+        "tilt_pass_deg": 5.0,
+        "tilt_fail_deg": 10.0,
+        "limit_excursion_pass_deg": 0.5,
+        "limit_excursion_fail_deg": 2.0,
+        "status": "proposed 2026-11-29, not yet decided"
+      },
+      "measurements": {
+        "seconds": 5.0,
+        "steps": 2500,
+        "timestep_s": 0.002,
+        "keyframe": "stand",
+        "base_body": "pelvis",
+        "pelvis_height_start_m": 0.79,
+        "pelvis_height_min_m": 0.79,
+        "pelvis_height_end_m": 0.791844,
+        "horizontal_drift_m": 0.000816,
+        "max_tilt_deg": 0.042,
+        "max_limit_excursion_deg": 0.0,
+        "max_limit_excursion_joint": null,
+        "total_mass_kg": 33.341142,
+        "mujoco_warnings": {}
+      },
+      "facts": {
+        "keyframe_joints_outside_range": [],
+        "actuators_at_force_limit": []
+      },
+      "verdict": "PASS",
+      "checks": [
+        {
+          "name": "finite_state",
+          "commanded": 0.0,
+          "measured": 0.0,
+          "error": 0.0,
+          "unit": "non-finite steps",
+          "verdict": "PASS"
+        },
+        {
+          "name": "stand_height",
+          "commanded": 0.79,
+          "measured": 0.79,
+          "error": 0.0,
+          "unit": "%",
+          "verdict": "PASS"
+        },
+        {
+          "name": "torso_tilt",
+          "commanded": 0.0,
+          "measured": 0.042,
+          "error": 0.042,
+          "unit": "deg",
+          "verdict": "PASS"
+        },
+        {
+          "name": "joint_limits",
+          "commanded": 0.0,
+          "measured": 0.0,
+          "error": 0.0,
+          "unit": "deg",
+          "verdict": "PASS"
+        }
+      ],
+      "suspects": [],
+      "why": [],
+      "provenance": {
+        "simulator": "MuJoCo",
+        "simulator_version": "4.0.1",
+        "physics_max_step_s": 0.002,
+        "robotforge_version": "0.1.0",
+        "inputs": {
+          "mjcf": "https://github.com/google-deepmind/mujoco_menagerie@79a68d43c43bf2a2b281495be4c0fe7759506db2/unitree_g1/scene.xml",
+          "licence": "BSD-3-Clause"
+        },
+        "input_sha256": "edde5b145bb675f3afdc8508f1265ff46351398861bfa1a4c097bb447168b875",
+        "scope": "simulated result: the official MJCF held its own standing keyframe under its own actuators in MuJoCo for the stated time; it is not a hardware test and not a walking or balance-recovery test, and the actuator gains are the model file's own"
+      }
+    },
+    {
+      "spec": "unitree-g1",
+      "gate": "mujoco_stand",
+      "perturbation": {
+        "name": "friction_x2",
+        "mass_scale": 1.0,
+        "friction_scale": 2.0,
+        "limit_scale": 1.0
+      },
+      "control": "model's own actuators commanded to the 'stand' keyframe ctrl; no controller added, no gain changed",
+      "thresholds": {
+        "height_drop_pass_pct": 5.0,
+        "height_drop_fail_pct": 10.0,
+        "tilt_pass_deg": 5.0,
+        "tilt_fail_deg": 10.0,
+        "limit_excursion_pass_deg": 0.5,
+        "limit_excursion_fail_deg": 2.0,
+        "status": "proposed 2026-11-29, not yet decided"
+      },
+      "measurements": {
+        "seconds": 5.0,
+        "steps": 2500,
+        "timestep_s": 0.002,
+        "keyframe": "stand",
+        "base_body": "pelvis",
+        "pelvis_height_start_m": 0.79,
+        "pelvis_height_min_m": 0.79,
+        "pelvis_height_end_m": 0.790927,
+        "horizontal_drift_m": 0.002035,
+        "max_tilt_deg": 0.33,
+        "max_limit_excursion_deg": 0.0,
+        "max_limit_excursion_joint": null,
+        "total_mass_kg": 33.341142,
+        "mujoco_warnings": {}
+      },
+      "facts": {
+        "keyframe_joints_outside_range": [],
+        "actuators_at_force_limit": []
+      },
+      "verdict": "PASS",
+      "checks": [
+        {
+          "name": "finite_state",
+          "commanded": 0.0,
+          "measured": 0.0,
+          "error": 0.0,
+          "unit": "non-finite steps",
+          "verdict": "PASS"
+        },
+        {
+          "name": "stand_height",
+          "commanded": 0.79,
+          "measured": 0.79,
+          "error": 0.0,
+          "unit": "%",
+          "verdict": "PASS"
+        },
+        {
+          "name": "torso_tilt",
+          "commanded": 0.0,
+          "measured": 0.33,
+          "error": 0.33,
+          "unit": "deg",
+          "verdict": "PASS"
+        },
+        {
+          "name": "joint_limits",
+          "commanded": 0.0,
+          "measured": 0.0,
+          "error": 0.0,
+          "unit": "deg",
+          "verdict": "PASS"
+        }
+      ],
+      "suspects": [],
+      "why": [],
+      "provenance": {
+        "simulator": "MuJoCo",
+        "simulator_version": "4.0.1",
+        "physics_max_step_s": 0.002,
+        "robotforge_version": "0.1.0",
+        "inputs": {
+          "mjcf": "https://github.com/google-deepmind/mujoco_menagerie@79a68d43c43bf2a2b281495be4c0fe7759506db2/unitree_g1/scene.xml",
+          "licence": "BSD-3-Clause"
+        },
+        "input_sha256": "edde5b145bb675f3afdc8508f1265ff46351398861bfa1a4c097bb447168b875",
+        "scope": "simulated result: the official MJCF held its own standing keyframe under its own actuators in MuJoCo for the stated time; it is not a hardware test and not a walking or balance-recovery test, and the actuator gains are the model file's own"
+      }
+    },
+    {
+      "spec": "unitree-g1",
+      "gate": "mujoco_stand",
+      "perturbation": {
+        "name": "limits_tightened_80pct",
+        "mass_scale": 1.0,
+        "friction_scale": 1.0,
+        "limit_scale": 0.8
+      },
+      "control": "model's own actuators commanded to the 'stand' keyframe ctrl; no controller added, no gain changed",
+      "thresholds": {
+        "height_drop_pass_pct": 5.0,
+        "height_drop_fail_pct": 10.0,
+        "tilt_pass_deg": 5.0,
+        "tilt_fail_deg": 10.0,
+        "limit_excursion_pass_deg": 0.5,
+        "limit_excursion_fail_deg": 2.0,
+        "status": "proposed 2026-11-29, not yet decided"
+      },
+      "measurements": {
+        "seconds": 5.0,
+        "steps": 2500,
+        "timestep_s": 0.002,
+        "keyframe": "stand",
+        "base_body": "pelvis",
+        "pelvis_height_start_m": 0.79,
+        "pelvis_height_min_m": 0.045614,
+        "pelvis_height_end_m": 0.070644,
+        "horizontal_drift_m": 0.884575,
+        "max_tilt_deg": 93.086,
+        "max_limit_excursion_deg": 11.764,
+        "max_limit_excursion_joint": "left_knee_joint",
+        "total_mass_kg": 33.341142,
+        "mujoco_warnings": {}
+      },
+      "facts": {
+        "keyframe_joints_outside_range": [
+          {
+            "joint": "left_knee_joint",
+            "keyframe_rad": 0.0,
+            "range_rad": [
+              0.20944,
+              2.583093
+            ]
+          },
+          {
+            "joint": "right_knee_joint",
+            "keyframe_rad": 0.0,
+            "range_rad": [
+              0.20944,
+              2.583093
+            ]
+          }
+        ],
+        "actuators_at_force_limit": []
+      },
+      "verdict": "FAIL",
+      "checks": [
+        {
+          "name": "finite_state",
+          "commanded": 0.0,
+          "measured": 0.0,
+          "error": 0.0,
+          "unit": "non-finite steps",
+          "verdict": "PASS"
+        },
+        {
+          "name": "stand_height",
+          "commanded": 0.79,
+          "measured": 0.045614,
+          "error": 94.226,
+          "unit": "%",
+          "verdict": "FAIL"
+        },
+        {
+          "name": "torso_tilt",
+          "commanded": 0.0,
+          "measured": 93.086,
+          "error": 93.086,
+          "unit": "deg",
+          "verdict": "FAIL"
+        },
+        {
+          "name": "joint_limits",
+          "commanded": 0.0,
+          "measured": 11.764,
+          "error": 11.764,
+          "unit": "deg",
+          "verdict": "FAIL"
+        }
+      ],
+      "suspects": [],
+      "why": [
+        "pelvis fell from 0.79 m to 0.045614 m, tilting 93.086\u00b0",
+        "left_knee_joint went 11.764\u00b0 past its range",
+        "the stand keyframe puts left_knee_joint, right_knee_joint outside the (perturbed) range, so the limit constraint and the clipped position command fight the pose"
+      ],
+      "provenance": {
+        "simulator": "MuJoCo",
+        "simulator_version": "4.0.1",
+        "physics_max_step_s": 0.002,
+        "robotforge_version": "0.1.0",
+        "inputs": {
+          "mjcf": "https://github.com/google-deepmind/mujoco_menagerie@79a68d43c43bf2a2b281495be4c0fe7759506db2/unitree_g1/scene.xml",
+          "licence": "BSD-3-Clause"
+        },
+        "input_sha256": "edde5b145bb675f3afdc8508f1265ff46351398861bfa1a4c097bb447168b875",
+        "scope": "simulated result: the official MJCF held its own standing keyframe under its own actuators in MuJoCo for the stated time; it is not a hardware test and not a walking or balance-recovery test, and the actuator gains are the model file's own"
+      }
+    }
+  ]
+}

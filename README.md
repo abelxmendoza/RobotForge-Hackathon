@@ -175,6 +175,8 @@ robotforge fix examples/broken-indoor-rover.json --mock --warnings   # Forge loo
 robotforge rover examples/pathfinder.json --terrain rough --slope-deg 20   # rover field checks
 ```
 
+On a Mac without Gazebo, the MuJoCo backend checks official model files and runs a headless stand gate: `pip install -e '.[mujoco]'`, then `robotforge fetch-models unitree-g1`, `robotforge model-check`, `robotforge mujoco-gate --sweep`. See [docs/MUJOCO.md](docs/MUJOCO.md).
+
 `--mock` runs are offline samples and say so on stderr: `describe --mock` always
 returns the canned Pathfinder spec, whatever you type.
 
