@@ -2,6 +2,7 @@
   "spec": "unitree-g1",
   "gate": "mujoco_stand_sweep",
   "seconds": 5.0,
+  "controller": "hold",
   "cases": [
     {
       "case": "baseline",
@@ -137,6 +138,9 @@
         "push_s": 0.2
       },
       "control": "model's own actuators commanded to the 'stand' keyframe ctrl; no controller added, no gain changed",
+      "controller": {
+        "name": "hold"
+      },
       "thresholds": {
         "height_drop_pass_pct": 5.0,
         "height_drop_fail_pct": 10.0,
@@ -239,6 +243,9 @@
         "push_s": 0.2
       },
       "control": "model's own actuators commanded to the 'stand' keyframe ctrl; no controller added, no gain changed",
+      "controller": {
+        "name": "hold"
+      },
       "thresholds": {
         "height_drop_pass_pct": 5.0,
         "height_drop_fail_pct": 10.0,
@@ -341,6 +348,9 @@
         "push_s": 0.2
       },
       "control": "model's own actuators commanded to the 'stand' keyframe ctrl; no controller added, no gain changed",
+      "controller": {
+        "name": "hold"
+      },
       "thresholds": {
         "height_drop_pass_pct": 5.0,
         "height_drop_fail_pct": 10.0,
@@ -443,6 +453,9 @@
         "push_s": 0.2
       },
       "control": "model's own actuators commanded to the 'stand' keyframe ctrl; no controller added, no gain changed",
+      "controller": {
+        "name": "hold"
+      },
       "thresholds": {
         "height_drop_pass_pct": 5.0,
         "height_drop_fail_pct": 10.0,
@@ -545,6 +558,9 @@
         "push_s": 0.2
       },
       "control": "model's own actuators commanded to the 'stand' keyframe ctrl; no controller added, no gain changed",
+      "controller": {
+        "name": "hold"
+      },
       "thresholds": {
         "height_drop_pass_pct": 5.0,
         "height_drop_fail_pct": 10.0,
@@ -647,6 +663,9 @@
         "push_s": 0.2
       },
       "control": "model's own actuators commanded to the 'stand' keyframe ctrl; no controller added, no gain changed",
+      "controller": {
+        "name": "hold"
+      },
       "thresholds": {
         "height_drop_pass_pct": 5.0,
         "height_drop_fail_pct": 10.0,
@@ -770,6 +789,9 @@
         "push_s": 0.2
       },
       "control": "model's own actuators commanded to the 'stand' keyframe ctrl; no controller added, no gain changed",
+      "controller": {
+        "name": "hold"
+      },
       "thresholds": {
         "height_drop_pass_pct": 5.0,
         "height_drop_fail_pct": 10.0,
@@ -875,6 +897,9 @@
         "push_s": 0.2
       },
       "control": "model's own actuators commanded to the 'stand' keyframe ctrl; no controller added, no gain changed",
+      "controller": {
+        "name": "hold"
+      },
       "thresholds": {
         "height_drop_pass_pct": 5.0,
         "height_drop_fail_pct": 10.0,
@@ -980,6 +1005,9 @@
         "push_s": 0.2
       },
       "control": "model's own actuators commanded to the 'stand' keyframe ctrl; no controller added, no gain changed",
+      "controller": {
+        "name": "hold"
+      },
       "thresholds": {
         "height_drop_pass_pct": 5.0,
         "height_drop_fail_pct": 10.0,
@@ -1085,6 +1113,9 @@
         "push_s": 0.2
       },
       "control": "model's own actuators commanded to the 'stand' keyframe ctrl; no controller added, no gain changed",
+      "controller": {
+        "name": "hold"
+      },
       "thresholds": {
         "height_drop_pass_pct": 5.0,
         "height_drop_fail_pct": 10.0,
@@ -1190,6 +1221,9 @@
         "push_s": 0.2
       },
       "control": "model's own actuators commanded to the 'stand' keyframe ctrl; no controller added, no gain changed",
+      "controller": {
+        "name": "hold"
+      },
       "thresholds": {
         "height_drop_pass_pct": 5.0,
         "height_drop_fail_pct": 10.0,
@@ -1295,6 +1329,9 @@
         "push_s": 0.2
       },
       "control": "model's own actuators commanded to the 'stand' keyframe ctrl; no controller added, no gain changed",
+      "controller": {
+        "name": "hold"
+      },
       "thresholds": {
         "height_drop_pass_pct": 5.0,
         "height_drop_fail_pct": 10.0,

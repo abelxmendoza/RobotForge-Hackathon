@@ -86,6 +86,29 @@ class Perturbation:
     push_s: float = 0.2           # how long it lasts
 
 
+@dataclass(frozen=True)
+class AnkleBalance:
+    """A minimal sagittal "ankle strategy" balance controller.
+
+    Each step it measures how far the whole-body centre of mass sits
+    ahead of the centre of the feet's contact geoms, in the plane
+    perpendicular to gravity, and adds ``kp * offset + kd * rate`` (rad)
+    to both ankle-pitch position targets on top of the keyframe ctrl.
+    Nothing else changes: same actuators, same gains, same force limits.
+    It does not step, and it does not act sideways: ankle-roll feedback
+    made the side push worse in trials on the G1, so it is left out.
+    Gains kp = 5 rad/m, kd = 0.5 rad·s/m were picked by hand on
+    2026-11-29 from a short sweep (2..20 rad/m); 10 and up oscillated."""
+    feet: tuple = ("left_ankle_roll_link", "right_ankle_roll_link")
+    pitch_actuators: tuple = ("left_ankle_pitch_joint", "right_ankle_pitch_joint")
+    kp: float = 5.0
+    kd: float = 0.5
+
+
+HOLD = None                     # the default: keyframe position hold only
+CONTROLLERS = {"hold": HOLD, "ankle": AnkleBalance()}
+
+
 SWEEP = (
     Perturbation("baseline"),
     Perturbation("mass_x0.8", mass_scale=0.8),
@@ -167,7 +190,8 @@ def model_inputs_hash(files: dict[str, dict]) -> str:
 def run_stand(model, *, seconds: float = 5.0, keyframe: str = "stand",
               base_body: str = "pelvis",
               thresholds: StandThresholds = DEFAULT_STAND,
-              perturbation: Perturbation = Perturbation()) -> dict:
+              perturbation: Perturbation = Perturbation(),
+              controller: AnkleBalance | None = HOLD) -> dict:
     """Step the compiled model from its keyframe with its keyframe ctrl
     held, and return measurements + graded checks."""
     mujoco = _mujoco()
@@ -215,8 +239,26 @@ def run_stand(model, *, seconds: float = 5.0, keyframe: str = "stand",
     k0 = int(round(push.push_at_s / model.opt.timestep))
     k1 = k0 + max(1, int(round(push.push_s / model.opt.timestep)))
     pushing = any(push.push_n)
+    if controller is not None:
+        fids = [mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, f) for f in controller.feet]
+        aids = [mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_ACTUATOR, a)
+                for a in controller.pitch_actuators]
+        if min(fids + aids) < 0:
+            raise ValueError(f"model lacks the controller's feet {controller.feet} "
+                             f"or actuators {controller.pitch_actuators}")
+        foot_geoms = [g for g in range(model.ngeom) if model.geom_bodyid[g] in fids
+                      and (model.geom_contype[g] or model.geom_conaffinity[g])]
+        fwd = np.array([1.0, 0.0, 0.0]) - up[0] * up
+        fwd /= np.linalg.norm(fwd)
+        prev_off = None
     for k in range(n):
         data.ctrl[:] = ctrl
+        if controller is not None:
+            off = float((data.subtree_com[bid] - data.geom_xpos[foot_geoms].mean(axis=0)) @ fwd)
+            rate = 0.0 if prev_off is None else (off - prev_off) / model.opt.timestep
+            prev_off = off
+            for a in aids:
+                data.ctrl[a] = ctrl[a] + controller.kp * off + controller.kd * rate
         if pushing:
             data.xfrc_applied[bid, :2] = push.push_n if k0 <= k < k1 else (0.0, 0.0)
         mujoco.mj_step(model, data)
@@ -290,7 +332,8 @@ def run_stand(model, *, seconds: float = 5.0, keyframe: str = "stand",
     }
 
 
-def _why(result: dict, perturbation: Perturbation = Perturbation()) -> list[str]:
+def _why(result: dict, perturbation: Perturbation = Perturbation(),
+         controller: AnkleBalance | None = HOLD) -> list[str]:
     """Plain reasons for each failing/marginal check, from computed facts."""
     out = []
     m, f = result["measurements"], result["facts"]
@@ -308,9 +351,13 @@ def _why(result: dict, perturbation: Perturbation = Perturbation()) -> list[str]
         what = (f"a {abs(p.slope_deg):g}° {'downhill' if p.slope_deg > 0 else 'uphill'} slope"
                 if p.slope_deg else
                 f"a {math.hypot(*p.push_n):g} N push for {p.push_s:g} s")
-        out.append(f"{what}: the only control is the model's position hold on the "
-                   "keyframe, with no balance controller to move the centre of mass "
-                   "or take a step, so the stand rides on the feet's support area alone")
+        if controller is None:
+            out.append(f"{what}: the only control is the model's position hold on the "
+                       "keyframe, with no balance controller to move the centre of mass "
+                       "or take a step, so the stand rides on the feet's support area alone")
+        else:
+            out.append(f"{what}: the ankle-pitch balance correction was not enough; "
+                       "it cannot step and does not act sideways")
     if "joint_limits" in bad:
         out.append(f"{m['max_limit_excursion_joint']} went "
                    f"{m['max_limit_excursion_deg']}° past its range")
@@ -327,11 +374,12 @@ def _why(result: dict, perturbation: Perturbation = Perturbation()) -> list[str]
 
 def gate_report(robot: str, entries: dict, manifest: dict, *,
                 seconds: float = 5.0, perturbation: Perturbation = Perturbation(),
-                thresholds: StandThresholds = DEFAULT_STAND) -> dict:
+                thresholds: StandThresholds = DEFAULT_STAND,
+                controller: AnkleBalance | None = HOLD) -> dict:
     mujoco = _mujoco()
     model = build_model(entries["mjcf"], perturbation)
     res = run_stand(model, seconds=seconds, thresholds=thresholds,
-                    perturbation=perturbation)
+                    perturbation=perturbation, controller=controller)
     rep = GateReport(checks=res["checks"], suspects=[])
     src = manifest["sources"]["mjcf"]
     doc = {
@@ -339,12 +387,16 @@ def gate_report(robot: str, entries: dict, manifest: dict, *,
         "gate": "mujoco_stand",
         "perturbation": asdict(perturbation),
         "control": ("model's own actuators commanded to the 'stand' keyframe "
-                    "ctrl; no controller added, no gain changed"),
+                    "ctrl; no controller added, no gain changed") if controller is None
+                   else ("keyframe ctrl plus the AnkleBalance correction on both ankle "
+                         "pitch targets; actuator gains and force limits unchanged"),
+        "controller": {"name": "hold"} if controller is None
+                      else {"name": "ankle", **asdict(controller)},
         "thresholds": asdict(thresholds),
         "measurements": res["measurements"],
         "facts": res["facts"],
         **rep.to_dict(),
-        "why": _why(res, perturbation),
+        "why": _why(res, perturbation, controller),
         "provenance": sim_provenance(
             simulator="MuJoCo", simulator_version=mujoco.__version__,
             max_step_s=float(model.opt.timestep),
@@ -358,11 +410,14 @@ def gate_report(robot: str, entries: dict, manifest: dict, *,
 
 
 def sweep(robot: str, entries: dict, manifest: dict, *, seconds: float = 5.0,
-          cases=SWEEP, thresholds: StandThresholds = DEFAULT_STAND) -> dict:
+          cases=SWEEP, thresholds: StandThresholds = DEFAULT_STAND,
+          controller: AnkleBalance | None = HOLD) -> dict:
     runs = [gate_report(robot, entries, manifest, seconds=seconds,
-                        perturbation=p, thresholds=thresholds) for p in cases]
+                        perturbation=p, thresholds=thresholds, controller=controller)
+            for p in cases]
     return {
         "spec": robot, "gate": "mujoco_stand_sweep", "seconds": seconds,
+        "controller": "hold" if controller is None else "ankle",
         "cases": [{"case": r["perturbation"]["name"], "verdict": r["verdict"],
                    "failing_checks": [c["name"] for c in r["checks"] if c["verdict"] != PASS],
                    "why": r["why"]} for r in runs],

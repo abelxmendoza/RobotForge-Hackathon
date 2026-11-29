@@ -158,3 +158,36 @@ def test_push_is_applied_and_explained(tmp_path):
     assert list(rep["perturbation"]["push_n"]) == [400.0, 0.0]
     quiet = mg.gate_report("box", {"mjcf": path}, _fake_manifest(path), seconds=1.0)
     assert quiet["measurements"]["horizontal_drift_m"] < 0.01
+
+
+def test_ankle_controller_needs_feet_and_ankle_actuators(tmp_path):
+    model = mg.build_model(_write(tmp_path))
+    with pytest.raises(ValueError, match="controller"):
+        mg.run_stand(model, seconds=0.1, controller=mg.AnkleBalance())
+
+
+def test_hold_is_the_default_and_is_recorded(tmp_path):
+    path = _write(tmp_path)
+    rep = mg.gate_report("box", {"mjcf": path}, _fake_manifest(path), seconds=0.2)
+    assert rep["controller"] == {"name": "hold"}
+    assert mg.CONTROLLERS["hold"] is None
+
+
+def test_real_g1_ankle_controller_when_cached():
+    entries = ms.cached_entries("unitree-g1")
+    if entries is None:
+        pytest.skip("G1 model files not cached (robotforge fetch-models)")
+    man = ms.load_manifest("unitree-g1")
+    out = mg.sweep("unitree-g1", entries, man, seconds=5.0,
+                   controller=mg.CONTROLLERS["ankle"])
+    verdicts = {c["case"]: c["verdict"] for c in out["cases"]}
+    # The controller keeps the G1 up through the slopes and the 50 N pushes
+    # that knock the keyframe hold over; the side push is still MARGINAL.
+    assert verdicts["baseline"] == "PASS"
+    assert verdicts["push_forward_50N_0.2s"] == "PASS"
+    assert verdicts["push_back_50N_0.2s"] == "PASS"
+    for case in ("slope_downhill_5deg", "slope_uphill_5deg",
+                 "slope_downhill_5deg_friction_x0.3", "push_side_100N_0.2s"):
+        assert verdicts[case] == "MARGINAL", case
+    assert verdicts["limits_tightened_80pct"] == "FAIL"
+    assert out["runs"][0]["controller"]["name"] == "ankle"

@@ -87,6 +87,32 @@ balance controller, so it rides on the feet's support area alone. It
 tips long before it could slide, which is why friction ×0.3 changes
 nothing. These are findings about that control, not about the hardware.
 
+### With a balance controller
+
+```bash
+robotforge mujoco-gate unitree-g1 --sweep --controller ankle
+```
+
+`--controller ankle` adds `AnkleBalance`, a minimal "ankle strategy":
+each step it measures how far the centre of mass sits ahead of the
+centre of the feet's contact points (perpendicular to gravity) and adds
+`5 × offset + 0.5 × rate` rad to both ankle-pitch targets. Same
+actuators, gains and force limits; it does not step and does not act
+sideways. The default stays `hold`.
+
+| Case | hold | ankle |
+|---|---|---|
+| baseline, mass ±20 %, friction ×0.3 / ×2 | PASS | PASS |
+| limits tightened to 80 % | FAIL | FAIL |
+| 5° downhill / uphill (and downhill, friction ×0.3) | FAIL | MARGINAL (≈5.5° tilt) |
+| 50 N push forward / back, 0.2 s | FAIL | PASS |
+| 100 N push sideways, 0.2 s | MARGINAL | MARGINAL |
+
+Outside the sweep, with the ankle controller it stays up to about 6°
+uphill and 8° downhill and through a 75 N forward push; 75 N backward
+still knocks it over. Recorded:
+`catalog/model-checks/unitree-g1-mujoco-stand-sweep-ankle.json`.
+
 A stand result is evidence beside the Robodex badge, not a gate badge:
 the G1 stays NOT_GATED.
 
