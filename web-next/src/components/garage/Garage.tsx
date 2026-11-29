@@ -8,6 +8,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import AssemblyWorkspace from '@/components/assembly/AssemblyWorkspace';
+import PcbWorkbench from '@/components/assembly/PcbWorkbench';
 import {requireRobotVersion} from '@/lib/versionGuard';
 import RobodexPicker from './RobodexPicker';
 import SampleRobotCard from '@/components/sample/SampleRobotCard';
@@ -1593,6 +1594,7 @@ export default function Garage({initialTab='overview'}:{initialTab?:WorkTab}={})
 
             {tab === 'build' && draft.referenceModel !== 'unitree-g1-23' && <div className="ws-design-entry"><div><span className="eyebrow">Design at the bench</span><h3>Build your next idea with Wrench</h3><p>Describe a new rover, or ask for a change to the robot on this bench.</p></div><button type="button" className="btn btn-primary" onClick={() => promptWrench({mode:'design',text:'Generate a compact rover with a camera'})}>Design a robot</button><button type="button" className="btn btn-sm" onClick={() => promptWrench({mode:'chat',text:'Add a camera'})}>Revise this robot</button></div>}
             {draft.referenceModel === 'unitree-g1-23' && (tab === 'build' || tab === 'overview') && <UnitySceneChoice key={robot.id} robotId={robot.id} versionId={latest?.id ?? 'new'} spec={draft}><HumanoidWorkshop /></UnitySceneChoice>}
+            {tab === 'build' && <PcbWorkbench key={robot.id} robotId={robot.id} />}
             {/* One bench instance for Build and the Wiring planner, so picking a
                 planned cable in Build keeps its selection when it opens Wiring. */}
             {draft.referenceModel !== 'unitree-g1-23' && (tab === 'build' || (tab === 'wiring' && benchWires)) && (

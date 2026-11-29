@@ -189,7 +189,7 @@ body:has(.demo-bar--compact) .shell:has(.studio-shell) .sidebar{height:calc(100d
  .studio-project-name h1{font-size:17px}
  .studio-header-actions>button:last-child{grid-column:3;grid-row:1;order:0}
  .studio-modes{grid-column:1;grid-row:2;order:0;min-width:0;justify-content:flex-start}
- .studio-modes button{padding:8px 12px;font-size:12px;min-height:40px}
+ .studio-modes button{padding:8px 7px;font-size:12px;min-height:40px}
  .studio-header-actions>button:first-child{grid-column:2;grid-row:2;order:0}
  .studio-header-actions>button:nth-child(2){grid-column:3;grid-row:2;order:0}
  .workshop-studio{grid-template-rows:auto 78px minmax(0,1fr)}

@@ -15,6 +15,7 @@
  * Exiting just clears the flag; the demo twins stay on disk,
  * namespaced, so re-entering shows the same sandbox. */
 import { useEffect, useState } from 'react';
+import { PCB_LAYOUTS_KEY } from './pcbLayout';
 
 export const DEMO_FLAG_KEY = 'rf.demo.v1';
 export const DEMO_EVENT = 'rf-demo-change';
@@ -30,6 +31,7 @@ export const DEMO_DATA_KEYS: ReadonlySet<string> = new Set([
   'rf.inventory.v1',
   'rf.simruns.v1',
   'rf.assemblies.v1',
+  PCB_LAYOUTS_KEY,
   'rf.buildplan.v1',
   'rf.build-designs.v1',
   'rf.ownership.v1',

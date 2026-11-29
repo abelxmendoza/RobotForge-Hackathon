@@ -1,0 +1,71 @@
+.workbench {
+  padding: 0.75rem 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.grid h4 {
+  margin: 1rem 0 0.5rem;
+}
+
+.grid h4:first-child {
+  margin-top: 0;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  align-items: end;
+}
+
+.fields button {
+  justify-self: start;
+}
+
+.workbench input[type='number'],
+.workbench input[type='search'],
+.workbench select {
+  width: 100%;
+  min-width: 0;
+}
+
+.scene {
+  width: 100%;
+  height: clamp(250px, 44vh, 460px);
+  border: 1px solid var(--line, #334155);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.scene canvas {
+  display: block;
+}
+
+.actions,
+.toggle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.actions {
+  margin: 0.6rem 0;
+}
+
+.note {
+  color: var(--muted, #b4c1d0);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

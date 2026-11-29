@@ -1,0 +1,14 @@
+KiCad 3D Electronics Library as GLB
+Dataset and GLB conversion by CodePawl:
+https://huggingface.co/datasets/codepawl/kicad-3d-glb
+Pinned revision: a0781948aa2016bf76cd04011dc1f7f6950d7b6a
+
+Original CAD: KiCad Librarians and contributors, KiCad 3D Model Library
+https://gitlab.com/kicad/libraries/kicad-packages3D
+Original CAD revision: 706ebf838bc436fbfd8ff19ad9da44e89574bc11
+Metadata and models: Creative Commons Attribution-ShareAlike 4.0 International
+https://creativecommons.org/licenses/by-sa/4.0/
+Micro-PBR maps: ambientCG Metal032 and PaintedMetal009 (CC0)
+
+RobotForge's catalog is a JSON subset of the upstream metadata.jsonl.
+The GLBs are loaded from the pinned dataset without modification.
