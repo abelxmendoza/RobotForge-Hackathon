@@ -177,7 +177,10 @@ def run_stand(model, *, seconds: float = 5.0, keyframe: str = "stand",
     limited = model.actuator_forcelimited.astype(bool)
     sat_steps = np.zeros(model.nu, dtype=int)
 
-    n = int(round(seconds / model.opt.timestep))
+    n = int(round(seconds / model.opt.timestep)) if math.isfinite(seconds) else 0
+    if n < 1:
+        raise ValueError(f"--seconds {seconds} runs no simulation step "
+                         f"(timestep {model.opt.timestep} s); a gate needs at least one")
     nonfinite_steps = 0
     min_h, max_tilt, max_exc = h0, 0.0, 0.0
     exc_joint = None

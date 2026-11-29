@@ -121,3 +121,10 @@ def test_real_g1_sweep_when_cached():
     tight = out["runs"][-1]
     outside = {x["joint"] for x in tight["facts"]["keyframe_joints_outside_range"]}
     assert {"left_knee_joint", "right_knee_joint"} <= outside
+
+
+@pytest.mark.parametrize("seconds", [0.0, -1.0, 0.0004, float("nan")])
+def test_durations_without_a_step_are_rejected(tmp_path, seconds):
+    model = mg.build_model(_write(tmp_path))
+    with pytest.raises(ValueError, match="no simulation step"):
+        mg.run_stand(model, seconds=seconds)
