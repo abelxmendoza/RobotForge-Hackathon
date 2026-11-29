@@ -68,8 +68,8 @@ warning), `stand_height` (pelvis drop), `torso_tilt`, `joint_limits`
 report's keys (`spec`, `measurements`, `verdict`, `checks`, `suspects`,
 `provenance`), with `provenance.simulator` = `MuJoCo`.
 
-The thresholds (height 5/10 %, tilt 5/10°, limit excursion 0.5/2°) are
-**proposed, not decided**, and each report says so.
+The thresholds (height 5/10 %, tilt 5/10°, limit excursion 0.5/2°) were
+adopted on 2026-11-29; each report carries them and their status.
 
 `--sweep` reruns the gate with all masses ×0.8 and ×1.2, all sliding
 friction ×0.3 and ×2, and every hinge range tightened to 80 % about its

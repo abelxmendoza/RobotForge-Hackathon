@@ -64,7 +64,7 @@ def test_resting_box_passes_and_report_has_gazebo_shape(tmp_path):
     assert prov["physics_max_step_s"] == pytest.approx(0.002)
     assert prov["inputs"]["mjcf"].startswith("https://github.com/example/box@")
     assert len(prov["input_sha256"]) == 64
-    assert rep["thresholds"]["status"].startswith("proposed")
+    assert rep["thresholds"]["status"].startswith("adopted")
     json.dumps(rep)  # serialisable as a gate-report.json
 
 

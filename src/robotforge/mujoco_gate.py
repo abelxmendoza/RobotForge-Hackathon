@@ -26,8 +26,8 @@ and checks:
                     (degrees). MuJoCo's limits are soft, so a small
                     excursion is normal.
 
-Thresholds (``StandThresholds``) were PROPOSED on 2026-11-29 and are
-not yet decided by Abel. Height and tilt reuse the drive/turn gate's
+Thresholds (``StandThresholds``) were proposed on 2026-11-29 and
+adopted by Abel the same day. Height and tilt reuse the drive/turn gate's
 bands (5/10 % and 5/10 degrees); the joint-limit band is new.
 
 The perturbation sweep re-runs the stand gate with the model edited
@@ -62,7 +62,7 @@ class StandThresholds:
     tilt_fail_deg: float = 10.0
     limit_excursion_pass_deg: float = 0.5
     limit_excursion_fail_deg: float = 2.0
-    status: str = "proposed 2026-11-29, not yet decided"
+    status: str = "adopted 2026-11-29"
 
 
 DEFAULT_STAND = StandThresholds()

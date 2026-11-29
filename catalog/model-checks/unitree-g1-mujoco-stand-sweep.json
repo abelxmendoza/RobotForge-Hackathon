@@ -66,7 +66,7 @@
         "tilt_fail_deg": 10.0,
         "limit_excursion_pass_deg": 0.5,
         "limit_excursion_fail_deg": 2.0,
-        "status": "proposed 2026-11-29, not yet decided"
+        "status": "adopted 2026-11-29"
       },
       "measurements": {
         "seconds": 5.0,
@@ -155,7 +155,7 @@
         "tilt_fail_deg": 10.0,
         "limit_excursion_pass_deg": 0.5,
         "limit_excursion_fail_deg": 2.0,
-        "status": "proposed 2026-11-29, not yet decided"
+        "status": "adopted 2026-11-29"
       },
       "measurements": {
         "seconds": 5.0,
@@ -244,7 +244,7 @@
         "tilt_fail_deg": 10.0,
         "limit_excursion_pass_deg": 0.5,
         "limit_excursion_fail_deg": 2.0,
-        "status": "proposed 2026-11-29, not yet decided"
+        "status": "adopted 2026-11-29"
       },
       "measurements": {
         "seconds": 5.0,
@@ -333,7 +333,7 @@
         "tilt_fail_deg": 10.0,
         "limit_excursion_pass_deg": 0.5,
         "limit_excursion_fail_deg": 2.0,
-        "status": "proposed 2026-11-29, not yet decided"
+        "status": "adopted 2026-11-29"
       },
       "measurements": {
         "seconds": 5.0,
@@ -422,7 +422,7 @@
         "tilt_fail_deg": 10.0,
         "limit_excursion_pass_deg": 0.5,
         "limit_excursion_fail_deg": 2.0,
-        "status": "proposed 2026-11-29, not yet decided"
+        "status": "adopted 2026-11-29"
       },
       "measurements": {
         "seconds": 5.0,
@@ -511,7 +511,7 @@
         "tilt_fail_deg": 10.0,
         "limit_excursion_pass_deg": 0.5,
         "limit_excursion_fail_deg": 2.0,
-        "status": "proposed 2026-11-29, not yet decided"
+        "status": "adopted 2026-11-29"
       },
       "measurements": {
         "seconds": 5.0,
