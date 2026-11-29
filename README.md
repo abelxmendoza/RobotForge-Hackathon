@@ -13,6 +13,13 @@ ground truth. If the design doesn't add up, you find out before you buy parts.
 **One-click demo:** https://robot-forge-hackathon.vercel.app/demo/ ·
 **Demo video:** [Watch the trailer on the live site](https://robot-forge-hackathon.vercel.app/#trailer)
 
+## Digital twins across RobotForge and RealmForge
+
+The first milestone is a measured living-room twin in RealmForge XR, usable on desktop and in Quest VR. RobotForge owns editing, building and simulating Omega1 and other robots, with future humanoid and drone workflows. Darkstar Robotics connects the apps, tools and project results.
+
+- [Darkstar Robotics integration plan](docs/superpowers/plans/2026-11-29-darkstar-robotics.md)
+- [RealSense and LingBot-Map capture plan](docs/superpowers/plans/2026-11-29-realsense-lingbot-map.md)
+
 ## Why I built this
 
 My robot, Omega1, is broken, and right now I can't afford to fix it *and* buy new
