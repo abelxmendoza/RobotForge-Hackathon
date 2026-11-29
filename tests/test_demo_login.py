@@ -145,6 +145,19 @@ def test_demo_signin_actions_are_styled():
     assert ".demo-pill-primary" in css
 
 
+def test_pcb_layouts_get_a_demo_twin():
+    # demoMode.ts names every store by its literal key (it imports
+    # nothing from the stores, so the Node unit tests can load it
+    # alone); the PCB layouts key must match pcbLayout.ts.
+    import re
+    demo = (LIB / "demoMode.ts").read_text()
+    keys = demo.split("DEMO_DATA_KEYS", 1)[1].split("]);", 1)[0]
+    pcb = (LIB / "pcbLayout.ts").read_text()
+    key = re.search(r"PCB_LAYOUTS_KEY = '([^']+)'", pcb).group(1)
+    assert f"'{key}'" in keys
+    assert "from './" not in demo
+
+
 # -------------------------------------------------------- isolation
 
 def test_demo_isolation_still_holds_for_auth():
