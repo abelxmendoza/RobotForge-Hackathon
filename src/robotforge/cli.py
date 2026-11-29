@@ -209,9 +209,11 @@ def _model_cmd(args) -> int:
         return 0
     from . import mujoco_gate as mg
     try:
-        rep = (mg.sweep(args.robot, entries, man, seconds=args.seconds)
+        ctl = mg.CONTROLLERS[args.controller]
+        rep = (mg.sweep(args.robot, entries, man, seconds=args.seconds, controller=ctl)
                if args.sweep else
-               mg.gate_report(args.robot, entries, man, seconds=args.seconds))
+               mg.gate_report(args.robot, entries, man, seconds=args.seconds,
+                              controller=ctl))
     except (RuntimeError, ValueError) as exc:
         print(f"mujoco-gate: {exc}", file=sys.stderr)
         return 2
@@ -472,6 +474,9 @@ def main(argv: list[str] | None = None) -> int:
     mg.add_argument("robot", nargs="?", default="unitree-g1")
     mg.add_argument("--seconds", type=float, default=5.0)
     mg.add_argument("--sweep", action="store_true")
+    mg.add_argument("--controller", choices=["hold", "ankle"], default="hold",
+                    help="hold: the model's keyframe position hold only (default); "
+                    "ankle: add the AnkleBalance centre-of-mass correction")
     mg.add_argument("--cache")
     mg.add_argument("--out", help="write the JSON report here")
 
