@@ -68,7 +68,7 @@ If `robotforge` isn't on the app's PATH, put the full path to it there
 | `get_robot` | One robot's spec and version history. Photos are left out |
 | `run_checks` | Engineering, stability, rover (slope, step, runtime) and wiring checks, with every finding. A check that can't run says why. A spec that can't be read gives `NOT_CHECKED`, never a pass. These are static: they read the spec, they don't drive the robot |
 | `list_tests` | Every test, what it proves, whether it only reads the spec or runs the robot, how long it takes, and whether Gazebo is on this computer |
-| `run_motion_test` | Press play: drives the twin in headless Gazebo (default 1 m, then a 90° turn) and judges each result against the simulator's ground truth with the motion gate's 5 % / 10 % and 5° / 10° bands. Wheeled robots only, 1 to 3 minutes. `NOT_RUN` with the reason when it can't run (no Gazebo, spec errors, photo draft), never a pass |
+| `run_motion_test` | Press play: drives the twin in headless Gazebo (default 1 m, then a 90° turn; 0.2 to 3 m and 15° to 180°) and judges each result against the simulator's ground truth with the motion gate's 5 % / 10 % and 5° / 10° bands. Wheeled robots only, 1 to 3 minutes. `NOT_RUN` with the reason when it can't run (no Gazebo, spec errors, photo draft), never a pass |
 | `get_parts_list` | The parts the spec declares (motors, wheels, battery, sensors, electronics). No prices |
 | `get_twin` | The digital twin's links, joints, size and mass, plus the URDF if asked |
 | `get_sim_evidence` | Recorded Gazebo gate runs (Robodex robots), or `NOT_RUN` |

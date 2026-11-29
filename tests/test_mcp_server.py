@@ -225,6 +225,8 @@ def test_motion_test_refuses_what_it_cannot_judge(robots_dir, fake_gazebo):
     assert out["verdict"] == "NOT_RUN" and "ESTIMATED" in out["reason"]
     with pytest.raises(t.ToolError, match="drive_m"):
         t.run_motion_test(ws, "my rover", drive_m=50)
+    with pytest.raises(t.ToolError, match="turn_deg"):
+        t.run_motion_test(ws, "my rover", turn_deg=0)
 
 
 def test_motion_test_judges_a_real_run(robots_dir, fake_gazebo, capfd):
@@ -261,3 +263,16 @@ def test_motion_test_never_passes_a_run_that_did_not_move(robots_dir,
     fake_gazebo.setattr(t.twin_mod, "run_motion_check", broken)
     out = t.run_motion_test(t.Workspace(robots_dir), "my rover")
     assert out["verdict"] == "NOT_RUN" and "startup" in out["reason"]
+
+
+def test_motion_test_restores_the_physics_plugin_path(robots_dir,
+                                                      fake_gazebo):
+    fake_gazebo.delenv("GZ_SIM_PHYSICS_ENGINE_PATH", raising=False)
+
+    def run(spec, workdir, **kw):
+        t.os.environ["GZ_SIM_PHYSICS_ENGINE_PATH"] = str(workdir / "x")
+        return _fake_run()(spec, workdir, **kw)
+    fake_gazebo.setattr(t.twin_mod, "run_motion_check", run)
+    assert t.run_motion_test(t.Workspace(robots_dir),
+                             "my rover")["verdict"] == "PASS"
+    assert "GZ_SIM_PHYSICS_ENGINE_PATH" not in t.os.environ

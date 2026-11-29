@@ -504,7 +504,9 @@ STATIC_SCOPE = ("static: reads the spec and checks it looks right. It does "
                 "not drive the robot, so a PASS here does not mean it moves "
                 "as designed.")
 MOTION_DRIVE_M = (0.2, 3.0)
-MOTION_TURN_DEG = (0.0, 180.0)
+# The runner always runs a turn phase (timeout 3x turn_deg / rate), so a
+# zero turn can't finish; keep it large enough to time out sensibly.
+MOTION_TURN_DEG = (15.0, 180.0)
 
 
 def _thresholds() -> dict:
@@ -582,6 +584,17 @@ def _stdout_to_stderr():
         os.close(saved)
 
 
+@contextlib.contextmanager
+def _restore_env(name: str, value: str | None):
+    try:
+        yield
+    finally:
+        if value is None:
+            os.environ.pop(name, None)
+        else:
+            os.environ[name] = value
+
+
 def _not_run(out: dict, reason: str) -> dict:
     out["verdict"] = "NOT_RUN"
     out["reason"] = reason
@@ -626,7 +639,12 @@ def run_motion_test(ws: Workspace, robot: str, version: str | None = None,
         return _not_run(out, gz["why"])
     if r["version"] and r["version"]["estimated_paths"]:
         out["estimated_fields"] = r["version"]["estimated_paths"]
-    with tempfile.TemporaryDirectory(prefix="robotforge-motion-") as work:
+    # The in-process fallback may point GZ_SIM_PHYSICS_ENGINE_PATH at
+    # plugin links inside this temp workdir; put it back afterwards so the
+    # next run in this long-lived server doesn't find a deleted folder.
+    saved_engine_path = os.environ.get("GZ_SIM_PHYSICS_ENGINE_PATH")
+    with tempfile.TemporaryDirectory(prefix="robotforge-motion-") as work, \
+            _restore_env("GZ_SIM_PHYSICS_ENGINE_PATH", saved_engine_path):
         try:
             with _stdout_to_stderr():
                 res = twin_mod.run_motion_check(spec, Path(work),
