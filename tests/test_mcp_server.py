@@ -158,10 +158,106 @@ def test_server_tools_are_all_read_only(robots_dir):
     tools = asyncio.run(server.list_tools())
     names = {tool.name for tool in tools}
     assert {"list_robots", "get_robot", "run_checks", "get_twin",
-            "get_sim_evidence", "get_parts_list"} <= names
+            "get_sim_evidence", "get_parts_list", "list_tests",
+            "run_motion_test"} <= names
     for tool in tools:
         ann = tool.annotations.model_dump(by_alias=True)
         assert ann["readOnlyHint"] is True
         assert ann["destructiveHint"] is False
         assert not any(w in tool.name for w in
                        ("set", "save", "write", "delete", "apply", "update"))
+
+
+# ---- "press play": static checks are not proof it moves ----------------
+
+def _fake_run(drive_truth=1.0, drive_odom=1.0, turn_truth=90.0,
+              turn_odom=90.0):
+    def run(spec, workdir, *, drive_m=1.0, turn_deg=90.0, **_):
+        print("progress line that must not reach the MCP stdout channel")
+        return {"drive": {"commanded_m": drive_m, "truth_m": drive_truth,
+                          "measured_m": drive_odom},
+                "turn": {"commanded_deg": turn_deg, "truth_deg": turn_truth,
+                         "measured_deg": turn_odom}}
+    return run
+
+
+@pytest.fixture
+def fake_gazebo(monkeypatch):
+    monkeypatch.setattr(t.shutil, "which", lambda name: "/usr/bin/gz")
+    monkeypatch.setattr(t.twin_mod, "gazebo_version", lambda: "8.9.0")
+    return monkeypatch
+
+
+def test_static_checks_say_they_are_not_a_motion_test(robots_dir):
+    out = t.run_checks(t.Workspace(robots_dir), "my rover")
+    assert out["scope"].startswith("static")
+    assert "run_motion_test" in out["motion_test"]
+
+
+def test_list_tests_describes_static_vs_runs_it(monkeypatch):
+    monkeypatch.setattr(t.shutil, "which", lambda name: None)
+    out = t.list_tests(t.Workspace())
+    by_name = {x["name"]: x for x in out["tests"]}
+    assert by_name["engineering"]["kind"] == "static"
+    motion = by_name["motion"]
+    assert motion["kind"] == "runs it" and motion["tool"] == "run_motion_test"
+    assert motion["available_here"] is False
+    assert motion["thresholds"]["position_error_pct"]["fail_above"] == 10.0
+    assert "has not been run" in out["rule"]
+    assert out["gazebo"]["available"] is False
+
+
+def test_motion_test_without_gazebo_is_not_run(robots_dir, monkeypatch):
+    monkeypatch.setattr(t.shutil, "which", lambda name: None)
+    out = t.run_motion_test(t.Workspace(robots_dir), "my rover")
+    assert out["verdict"] == "NOT_RUN" and "Gazebo" in out["reason"]
+
+
+def test_motion_test_refuses_what_it_cannot_judge(robots_dir, fake_gazebo):
+    ws = t.Workspace(robots_dir)
+    assert t.run_motion_test(ws, "half built")["verdict"] == "NOT_RUN"
+    go2 = t.run_motion_test(ws, "dex:#007")
+    assert go2["verdict"] == "NOT_RUN" and "wheeled" in go2["reason"]
+    draft = dict(BURGER, description="Photo draft (all dimensions "
+                                     "ESTIMATED): from a photo")
+    (robots_dir / "draft.json").write_text(json.dumps(draft))
+    out = t.run_motion_test(t.Workspace(robots_dir), "draft")
+    assert out["verdict"] == "NOT_RUN" and "ESTIMATED" in out["reason"]
+    with pytest.raises(t.ToolError, match="drive_m"):
+        t.run_motion_test(ws, "my rover", drive_m=50)
+
+
+def test_motion_test_judges_a_real_run(robots_dir, fake_gazebo, capfd):
+    fake_gazebo.setattr(t.twin_mod, "run_motion_check", _fake_run())
+    ws = t.Workspace(robots_dir)
+    ok = t.run_motion_test(ws, "my rover")
+    assert ok["verdict"] == "PASS"
+    assert [c["name"] for c in ok["checks"]] == [
+        "drive_distance", "turn_heading", "odometry_distance",
+        "odometry_heading"]
+    assert ok["estimated_fields"] == ["mass_kg"]
+    assert ok["provenance"]["gazebo_version"] == "8.9.0"
+    assert "not a hardware test" in ok["provenance"]["scope"]
+    assert "must not reach" not in capfd.readouterr().out
+
+    # Wheels slip: the robot believes it drove 1 m but only did 0.8 m.
+    fake_gazebo.setattr(t.twin_mod, "run_motion_check",
+                        _fake_run(drive_truth=0.8, drive_odom=1.0))
+    bad = t.run_motion_test(ws, "my rover")
+    assert bad["verdict"] == "FAIL"
+    assert {c["name"] for c in bad["checks"] if c["verdict"] == "FAIL"} >= \
+        {"drive_distance", "odometry_distance"}
+
+
+def test_motion_test_never_passes_a_run_that_did_not_move(robots_dir,
+                                                         fake_gazebo):
+    fake_gazebo.setattr(t.twin_mod, "run_motion_check",
+                        _fake_run(drive_truth=0.0, turn_truth=0.0))
+    out = t.run_motion_test(t.Workspace(robots_dir), "my rover")
+    assert out["verdict"] == "NOT_RUN" and "no motion" in out["reason"]
+
+    def broken(*a, **k):
+        raise t.twin_mod.TwinError("gz sim exited during startup")
+    fake_gazebo.setattr(t.twin_mod, "run_motion_check", broken)
+    out = t.run_motion_test(t.Workspace(robots_dir), "my rover")
+    assert out["verdict"] == "NOT_RUN" and "startup" in out["reason"]

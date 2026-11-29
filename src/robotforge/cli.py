@@ -17,9 +17,7 @@ from .site import build_site
 from .describe import chat_live, describe_live, describe_mock
 from .fixloop import format_loop, live_proposer, rules_proposer, run_loop
 from .rover import check_rover, format_rover_report, rover_failed
-from .gate import (evaluate_drive, evaluate_odometry_distance,
-                   evaluate_odometry_heading, evaluate_run, evaluate_turn,
-                   run_provenance)
+from .gate import NoMotion, judge_motion_run, run_provenance
 from .harness import (HarnessError, check_spec_data,
                       format_harness_report, has_errors as harness_errors)
 from .listimport import import_list, render_text
@@ -875,23 +873,11 @@ def main(argv: list[str] | None = None) -> int:
                 print("refusing to run the gate on an invalid spec",
                       file=sys.stderr)
                 return rc
-            def _require_truth_motion(run_res: dict) -> None:
-                drive_truth = run_res["drive"]["truth_m"]
-                turn_truth = run_res["turn"]["truth_deg"]
-                if drive_truth <= 0 and turn_truth <= 0:
-                    raise TwinError(
-                        "ground-truth stream captured no motion — the run is "
-                        "invalid, refusing to judge odometry against nothing")
-                if drive_truth <= 0:
-                    raise TwinError(
-                        "ground-truth stream captured no drive motion — the "
-                        "run is invalid, refusing to judge odometry distance "
-                        "against zero")
-                if args.turn_deg > 0 and turn_truth <= 0:
-                    raise TwinError(
-                        "ground-truth stream captured no turn motion — the "
-                        "run is invalid, refusing to judge odometry heading "
-                        "against zero")
+            def _judge(run_res: dict):
+                try:
+                    return judge_motion_run(run_res, args.turn_deg)
+                except NoMotion as exc:
+                    raise TwinError(str(exc)) from exc
 
             scene = None
             if args.scene:
@@ -909,20 +895,7 @@ def main(argv: list[str] | None = None) -> int:
                                    wheel_radius_scale=args.inject_wheel_scale,
                                    scene=scene,
                                    embedded=True if args.in_process else None)
-            _require_truth_motion(res)
-            # Primary acceptance is against ground truth (what actually
-            # happened); odometry checks judge what the robot believed.
-            report = evaluate_run([
-                evaluate_drive(res["drive"]["commanded_m"],
-                               res["drive"]["truth_m"]),
-                evaluate_turn(res["turn"]["commanded_deg"],
-                              res["turn"]["truth_deg"]),
-                evaluate_odometry_distance(res["drive"]["truth_m"],
-                                           res["drive"]["measured_m"]),
-                evaluate_odometry_heading(
-                    res["turn"]["truth_deg"],
-                    abs(res["turn"]["measured_deg"])),
-            ])
+            report = _judge(res)
             for c in report.checks:
                 print(f"[{c.verdict}] {c.name}: reference {c.commanded}, "
                       f"measured {c.measured:.3f}, error {c.error} {c.unit}")
@@ -960,18 +933,7 @@ def main(argv: list[str] | None = None) -> int:
                                         Path(args.workdir) / "repaired",
                                         drive_m=args.drive_m,
                                         turn_deg=args.turn_deg)
-                _require_truth_motion(res2)
-                report2 = evaluate_run([
-                    evaluate_drive(res2["drive"]["commanded_m"],
-                                   res2["drive"]["truth_m"]),
-                    evaluate_turn(res2["turn"]["commanded_deg"],
-                                  res2["turn"]["truth_deg"]),
-                    evaluate_odometry_distance(res2["drive"]["truth_m"],
-                                               res2["drive"]["measured_m"]),
-                    evaluate_odometry_heading(
-                        res2["turn"]["truth_deg"],
-                        abs(res2["turn"]["measured_deg"])),
-                ])
+                report2 = _judge(res2)
                 for c in report2.checks:
                     print(f"[repaired {c.verdict}] {c.name}: reference "
                           f"{c.commanded}, measured {c.measured:.3f}, "
