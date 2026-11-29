@@ -149,6 +149,41 @@ SIM_SCOPE = ("simulated result: the generated model met these motion "
              "traction and inertia are only as good as the spec's numbers")
 
 
+class NoMotion(ValueError):
+    """The ground-truth stream saw no motion: the run is invalid and must
+    not be judged (an odometry check against zero would be meaningless)."""
+
+
+def judge_motion_run(res: dict, turn_deg: float) -> GateReport:
+    """Judge one twin run (``twin.run_motion_check``'s result).
+
+    Primary acceptance is against ground truth (what actually happened);
+    the odometry checks judge what the robot believed. Raises NoMotion
+    when ground truth captured nothing to judge. Shared by the CLI's
+    ``run-gate`` and the MCP server's ``run_motion_test``.
+    """
+    drive_truth = res["drive"]["truth_m"]
+    turn_truth = res["turn"]["truth_deg"]
+    if drive_truth <= 0 and turn_truth <= 0:
+        raise NoMotion("ground-truth stream captured no motion — the run is "
+                       "invalid, refusing to judge odometry against nothing")
+    if drive_truth <= 0:
+        raise NoMotion("ground-truth stream captured no drive motion — the "
+                       "run is invalid, refusing to judge odometry distance "
+                       "against zero")
+    if turn_deg > 0 and turn_truth <= 0:
+        raise NoMotion("ground-truth stream captured no turn motion — the "
+                       "run is invalid, refusing to judge odometry heading "
+                       "against zero")
+    return evaluate_run([
+        evaluate_drive(res["drive"]["commanded_m"], drive_truth),
+        evaluate_turn(res["turn"]["commanded_deg"], turn_truth),
+        evaluate_odometry_distance(drive_truth, res["drive"]["measured_m"]),
+        evaluate_odometry_heading(turn_truth,
+                                  abs(res["turn"]["measured_deg"])),
+    ])
+
+
 def spec_sha256(spec_dict: dict) -> str:
     """Hash of the spec the run judged (canonical JSON), so a report can
     be tied to its exact input."""

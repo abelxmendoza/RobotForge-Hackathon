@@ -29,18 +29,25 @@ returned as data.
 
 from __future__ import annotations
 
+import contextlib
 import json
 import os
 import re
+import shutil
+import sys
+import tempfile
 import xml.etree.ElementTree as ET
 from dataclasses import asdict
 from pathlib import Path
 
+from . import __version__
+from . import gate as gate_mod
 from . import harness as harness_mod
 from . import rover as rover_mod
 from . import stability as stability_mod
+from . import twin as twin_mod
 from .catalog import (Catalog, CatalogError, Robodex, _catalog_dir)
-from .schema import RobotSpec, SpecError
+from .schema import GROUND_DRIVETRAINS, RobotSpec, SpecError, spec_is_estimated
 from .urdf import generate_urdf
 from .validate import has_errors, validate
 
@@ -321,6 +328,9 @@ def run_checks(ws: Workspace, robot: str, version: str | None = None) -> dict:
     warnings = warnings or "MARGINAL" in rover_states
     out["verdict"] = ("FAIL" if errors else
                       "PASS_WITH_WARNINGS" if warnings else "PASS")
+    out["scope"] = STATIC_SCOPE
+    out["motion_test"] = ("not run: call run_motion_test to drive the "
+                          "twin, or tell the owner it has not been run")
     return out
 
 
@@ -477,3 +487,178 @@ def get_omega1_records(ws: Workspace, field: str = "") -> dict:
             "fields": fields, "findings": data.get("findings"),
             "note": "MEASURE_ME fields are unknown until measured on the "
                     "real robot. Do not fill them in."}
+
+
+# --------------------------------------------------------------------------
+# "press play": tests that run the robot, not just read it
+# --------------------------------------------------------------------------
+#
+# run_checks reads the spec and says whether it LOOKS right. That is not
+# proof the robot moves: a spec can pass every static check and still
+# drive the wrong distance (wrong wheel size, slipping wheels, odometry
+# that believes the paperwork). Agents tend to stop after reading the
+# result back; run_motion_test is the step that actually drives the twin
+# in Gazebo, and list_tests tells the agent which is which.
+
+STATIC_SCOPE = ("static: reads the spec and checks it looks right. It does "
+                "not drive the robot, so a PASS here does not mean it moves "
+                "as designed.")
+MOTION_DRIVE_M = (0.2, 3.0)
+# The runner always runs a turn phase (timeout 3x turn_deg / rate), so a
+# zero turn can't finish; keep it large enough to time out sensibly.
+MOTION_TURN_DEG = (15.0, 180.0)
+
+
+def _thresholds() -> dict:
+    th = gate_mod.DEFAULT_THRESHOLDS
+    return {"position_error_pct": {"pass_at_or_below": th.position_pass_pct,
+                                   "fail_above": th.position_fail_pct},
+            "heading_error_deg": {"pass_at_or_below": th.heading_pass_deg,
+                                  "fail_above": th.heading_fail_deg}}
+
+
+def gazebo_status() -> dict:
+    if shutil.which("gz") is None:
+        return {"available": False,
+                "why": "Gazebo (gz) is not on this computer's PATH. Install "
+                       "Gazebo Harmonic to run motion tests here."}
+    return {"available": True}
+
+
+def list_tests(ws: Workspace) -> dict:
+    """Every test RobotForge can run on a robot, and what each proves."""
+    gz = gazebo_status()
+    tests = [
+        {"name": "engineering", "tool": "run_checks", "kind": "static",
+         "time": "instant",
+         "proves": "size, mass, power, torque and wheel numbers are "
+                   "consistent with each other"},
+        {"name": "stability", "tool": "run_checks", "kind": "static",
+         "time": "instant", "applies_to": "legged robots",
+         "proves": "the robot's weight sits over its feet"},
+        {"name": "rover", "tool": "run_checks", "kind": "static estimate",
+         "time": "instant", "applies_to": "wheeled robots",
+         "proves": "slope climb, step climb and runtime estimates from the "
+                   "spec's numbers"},
+        {"name": "wiring", "tool": "run_checks", "kind": "static",
+         "time": "instant", "applies_to": "specs with a wiring block",
+         "proves": "voltages, current and connections match"},
+        {"name": "motion", "tool": "run_motion_test", "kind": "runs it",
+         "time": "about 1 to 3 minutes", "needs": "Gazebo on this computer",
+         "applies_to": "wheeled robots",
+         "available_here": gz["available"],
+         "proves": "the twin, spawned in Gazebo, drives the commanded "
+                   "distance and turns the commanded angle (judged against "
+                   "the simulator's ground truth), and its odometry agrees",
+         "checks": ["drive_distance", "turn_heading", "odometry_distance",
+                    "odometry_heading"],
+         "thresholds": _thresholds(),
+         "limits": "a simulated result, not a hardware test"},
+    ]
+    out = {"tests": tests,
+           "rule": "Static checks show a robot looks right. Only "
+                   "run_motion_test shows it moves. Do not tell the owner a "
+                   "robot works on static checks alone: run the motion test, "
+                   "or say it has not been run.",
+           "batching": "run_checks is instant, so use it freely while "
+                       "editing. run_motion_test takes minutes: run it once "
+                       "per finished set of changes, not after every edit."}
+    if not gz["available"]:
+        out["gazebo"] = gz
+    return out
+
+
+@contextlib.contextmanager
+def _stdout_to_stderr():
+    """The MCP stdio channel is stdout: keep the twin runner's progress
+    prints (and Gazebo's own) off it while a run is going."""
+    sys.stdout.flush()
+    saved = os.dup(1)
+    try:
+        os.dup2(2, 1)
+        with contextlib.redirect_stdout(sys.stderr):
+            yield
+    finally:
+        sys.stdout.flush()
+        os.dup2(saved, 1)
+        os.close(saved)
+
+
+@contextlib.contextmanager
+def _restore_env(name: str, value: str | None):
+    try:
+        yield
+    finally:
+        if value is None:
+            os.environ.pop(name, None)
+        else:
+            os.environ[name] = value
+
+
+def _not_run(out: dict, reason: str) -> dict:
+    out["verdict"] = "NOT_RUN"
+    out["reason"] = reason
+    return out
+
+
+def run_motion_test(ws: Workspace, robot: str, version: str | None = None,
+                    drive_m: float = 1.0, turn_deg: float = 90.0) -> dict:
+    """Spawn the robot's twin in headless Gazebo, drive and turn it, and
+    judge the result with the motion gate. Never a pass without a run."""
+    r = ws.resolve(robot, version)
+    out: dict = {"robot": r["name"], "source": r["source"],
+                 "test": "motion"}
+    if r["version"]:
+        out["version"] = r["version"]["label"]
+    spec, problem = _parse(r["spec"])
+    if spec is None:
+        return _not_run(out, f"the spec could not be read: {problem}")
+    if spec.drivetrain not in GROUND_DRIVETRAINS:
+        return _not_run(out, f"the motion test drives wheeled robots; this "
+                             f"one is {spec.drivetrain}")
+    if spec_is_estimated(spec):
+        return _not_run(out, "this is a photo draft with ESTIMATED "
+                             "dimensions; measure and confirm the robot "
+                             "before simulating it")
+    if has_errors(validate(spec)):
+        return _not_run(out, "the spec has ERROR findings; fix them first "
+                             "(see run_checks)")
+    try:
+        drive_m = float(drive_m)
+        turn_deg = float(turn_deg)
+    except (TypeError, ValueError):
+        raise ToolError("drive_m and turn_deg must be numbers")
+    if not MOTION_DRIVE_M[0] <= drive_m <= MOTION_DRIVE_M[1]:
+        raise ToolError(f"drive_m must be between {MOTION_DRIVE_M[0]} and "
+                        f"{MOTION_DRIVE_M[1]} m")
+    if not MOTION_TURN_DEG[0] <= turn_deg <= MOTION_TURN_DEG[1]:
+        raise ToolError(f"turn_deg must be between {MOTION_TURN_DEG[0]:g} "
+                        f"and {MOTION_TURN_DEG[1]:g} degrees")
+    gz = gazebo_status()
+    if not gz["available"]:
+        return _not_run(out, gz["why"])
+    if r["version"] and r["version"]["estimated_paths"]:
+        out["estimated_fields"] = r["version"]["estimated_paths"]
+    # The in-process fallback may point GZ_SIM_PHYSICS_ENGINE_PATH at
+    # plugin links inside this temp workdir; put it back afterwards so the
+    # next run in this long-lived server doesn't find a deleted folder.
+    saved_engine_path = os.environ.get("GZ_SIM_PHYSICS_ENGINE_PATH")
+    with tempfile.TemporaryDirectory(prefix="robotforge-motion-") as work, \
+            _restore_env("GZ_SIM_PHYSICS_ENGINE_PATH", saved_engine_path):
+        try:
+            with _stdout_to_stderr():
+                res = twin_mod.run_motion_check(spec, Path(work),
+                                                drive_m=drive_m,
+                                                turn_deg=turn_deg)
+                report = gate_mod.judge_motion_run(res, turn_deg)
+                gz_version = twin_mod.gazebo_version()
+        except (twin_mod.TwinError, gate_mod.NoMotion) as exc:
+            return _not_run(out, f"the Gazebo run did not finish: {exc}")
+    out.update(report.to_dict())
+    out["measurements"] = res
+    out["thresholds"] = _thresholds()
+    out["provenance"] = gate_mod.run_provenance(
+        spec.to_dict(), gazebo_version=gz_version,
+        max_step_s=twin_mod.PHYSICS_MAX_STEP_S,
+        robotforge_version=__version__)
+    return out
