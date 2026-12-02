@@ -1,0 +1,98 @@
+<title>RF-Q450 survey quad</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+:root{--bg:#f5f6f8;--panel:#ffffff;--ink:#17202b;--muted:#5b6675;--rule:#d9dee5;
+--accent:#c2560f;--pass:#1d7a46;--pass-bg:#e3f3e9;--fail:#b4232a;--fail-bg:#fbe5e6;
+--info:#3b5b86;--info-bg:#e6edf6;--warn:#8a5a00;--warn-bg:#fbf0d9;
+--sans:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11161d;--panel:#182029;
+--ink:#e6eaf0;--muted:#9aa5b3;--rule:#2b3542;--accent:#f08a43;--pass:#6fd39a;--pass-bg:#173526;
+--fail:#ff8a8f;--fail-bg:#3a1c1f;--info:#9dbbe6;--info-bg:#1c2a3c;--warn:#f0c46a;--warn-bg:#3a2e14;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#11161d;--panel:#182029;--ink:#e6eaf0;--muted:#9aa5b3;--rule:#2b3542;
+--accent:#f08a43;--pass:#6fd39a;--pass-bg:#173526;--fail:#ff8a8f;--fail-bg:#3a1c1f;--info:#9dbbe6;
+--info-bg:#1c2a3c;--warn:#f0c46a;--warn-bg:#3a2e14;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans)}
+.wrap{max-width:980px;margin:0 auto;padding-block:28px 48px;
+padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+display:grid;gap:22px}
+.eyebrow{font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font:600 30px/1.15 var(--sans);margin:6px 0 4px;text-wrap:balance}
+h2{font:600 13px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.sub{color:var(--muted);margin:0}
+.label{display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border-radius:6px;font-weight:600;margin-top:12px}
+.label.ok{background:var(--pass-bg);color:var(--pass)}.label.no{background:var(--fail-bg);color:var(--fail)}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:16px 18px;min-width:0}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 20px}
+.specs div{display:grid;gap:2px}.specs dt{font:12px var(--mono);color:var(--muted)}
+.specs dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{text-align:left;font:600 12px var(--mono);color:var(--muted);padding:6px 10px;border-bottom:1px solid var(--rule);white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.mono{font-family:var(--mono);font-size:12.5px}
+.muted{color:var(--muted)}
+.pill{display:inline-block;font:600 11px/1 var(--mono);letter-spacing:.04em;padding:4px 7px;border-radius:4px;white-space:nowrap}
+.PASS,.MEASURED{background:var(--pass-bg);color:var(--pass)}
+.FAIL,.NOT_RUN{background:var(--fail-bg);color:var(--fail)}
+.INFO,.INPUT{background:var(--info-bg);color:var(--info)}
+.UNTRACED{background:var(--warn-bg);color:var(--warn)}
+.checks{display:grid;gap:3px;margin-top:6px}
+.checks span{font-size:13px}
+ul.scope{margin:0;padding-left:18px;display:grid;gap:4px}
+.note{font-size:13px;color:var(--muted)}
+@media (max-width:640px){h1{font-size:24px}td,th{padding:6px 6px}}
+</style>
+<main class="wrap">
+<header>
+<div class="eyebrow">RobotForge design card · multirotor · simulation only</div>
+<h1>RF-Q450 survey quad</h1>
+<p class="sub">Flown in PX4 SITL with SIH (built-in rigid-body simulator), PX4 v1.15.4. No real flight hours exist or are claimed.</p>
+<div class="label no">Not verified: 3 of 5 gates did not pass (takeoff, hover, mission)</div>
+</header>
+<section class="panel"><h2>Design inputs</h2><dl class="specs">
+<div><dt>Frame (motor to motor)</dt><dd>450 mm</dd></div>
+<div><dt>Motors</dt><dd>4 × 2212 920KV class 920 KV</dd></div>
+<div><dt>Props</dt><dd>10×4.5 in</dd></div>
+<div><dt>Battery</dt><dd>4S 5000 mAh</dd></div>
+<div><dt>All-up mass</dt><dd>1.242 kg</dd></div>
+<div><dt>Params sha256</dt><dd>b61ce9bb2341</dd></div>
+</dl></section>
+<section class="panel"><h2>Gate suite</h2><div class="scroll"><table><thead><tr><th>Gate</th><th>Verdict</th><th>Checks (measured / limit)</th><th>Run</th></tr></thead><tbody>
+<tr><td><b>takeoff</b></td><td><span class="pill FAIL">FAIL</span></td><td><div class="checks"><span><span class="pill PASS">PASS</span> final_alt_error: <b>0.025</b> / 0.5 m</span><span><span class="pill PASS">PASS</span> time_to_95pct: <b>7.82</b> / 15.0 s</span><span><span class="pill PASS">PASS</span> overshoot: <b>0.085</b> / 1.0 m</span><span><span class="pill FAIL">FAIL</span> tilt_during_climb: <b>12.18</b> / 10.0 deg</span></div></td><td><span class="mono">q450-takeoff-20261202T002608Z-b61ce9</span><br><span class="mono muted">ulog 20201f0be691</span></td></tr>
+<tr><td><b>hover</b></td><td><span class="pill FAIL">FAIL</span></td><td><div class="checks"><span><span class="pill FAIL">FAIL</span> horizontal_excursion: <b>0.9142</b> / 0.5 m</span><span><span class="pill FAIL">FAIL</span> vertical_excursion: <b>0.664</b> / 0.3 m</span><span><span class="pill FAIL">FAIL</span> tilt: <b>3.374</b> / 3.0 deg</span><span><span class="pill INFO">INFO</span> estimate_horizontal_excursion: <b>0.5987</b> m</span><span><span class="pill INFO">INFO</span> estimate_vertical_excursion: <b>0.2641</b> m</span><span><span class="pill PASS">PASS</span> hover_fraction_vs_estimate: <b>0.0007</b> / 0.15 rel</span></div></td><td><span class="mono">q450-hover-20261202T002840Z-b61ce9</span><br><span class="mono muted">ulog 7b94b66d8c30</span></td></tr>
+<tr><td><b>mission</b></td><td><span class="pill FAIL">FAIL</span></td><td><div class="checks"><span><span class="pill PASS">PASS</span> waypoints_reached: <b>4</b> / 4 count</span><span><span class="pill FAIL">FAIL</span> cross_track_max: <b>2.379</b> / 2.0 m</span><span><span class="pill PASS">PASS</span> landed_and_disarmed: <b>85.97</b> / 240.0 s</span><span><span class="pill PASS">PASS</span> landing_from_home: <b>0.274</b> / 1.5 m</span></div></td><td><span class="mono">q450-mission-20261202T003031Z-b61ce9</span><br><span class="mono muted">ulog 5264cd6188b0</span></td></tr>
+<tr><td><b>motor_out</b></td><td><span class="pill PASS">PASS</span></td><td><div class="checks"><span><span class="pill PASS">PASS</span> failure_flagged: <b>0.62</b> / 3.0 s</span><span><span class="pill PASS">PASS</span> impact_radius: <b>0.356</b> / 30.0 m</span><span><span class="pill INFO">INFO</span> impact_speed: <b>7.13</b> m/s</span><span><span class="pill INFO">INFO</span> time_to_ground: <b>4.83</b> s</span></div></td><td><span class="mono">q450-motor_out-20261202T003238Z-b61ce9</span><br><span class="mono muted">ulog 72ac6b1b36d4</span></td></tr>
+<tr><td><b>low_battery_rtl</b></td><td><span class="pill PASS">PASS</span></td><td><div class="checks"><span><span class="pill PASS">PASS</span> rtl_not_premature: <b>7.0</b> / 15.0 %</span><span><span class="pill PASS">PASS</span> rtl_delay_after_critical: <b>4.9</b> / 5.0 s</span><span><span class="pill PASS">PASS</span> landing_from_home: <b>0.343</b> / 2.0 m</span><span><span class="pill PASS">PASS</span> landed_and_disarmed: <b>150.88</b> / 300.0 s</span></div></td><td><span class="mono">q450-low_battery_rtl-20261202T003412Z-b61ce9</span><br><span class="mono muted">ulog 4d92576d5663</span></td></tr>
+</tbody></table></div>
+<p class="note">Thresholds: PROPOSED (fixed 2026-12-02 before the first run; awaiting Abel&#x27;s adoption).</p></section>
+<section class="panel"><h2>Every number and where it came from</h2><div class="scroll"><table><thead><tr><th>Number</th><th>Value</th><th>Status</th><th>Source</th></tr></thead><tbody>
+<tr><td>All-up mass</td><td><b>1.242 kg</b></td><td><span class="pill INPUT">INPUT</span></td><td>sum of the part masses in the params</td></tr>
+<tr><td>Thrust-to-weight (design estimate)</td><td><b>3.29 </b></td><td><span class="pill UNTRACED">UNTRACED</span></td><td>momentum-theory estimate; SIH takes max thrust as an input (SIH_T_MAX), so no run measures it</td></tr>
+<tr><td>Hover thrust fraction</td><td><b>0.3038 of max</b></td><td><span class="pill MEASURED">MEASURED</span></td><td><span class="mono">q450-hover-20261202T002840Z-b61ce9</span> <span class="mono muted">metrics.hover_thrust_fraction</span><br><span class="note">design estimate 0.304</span></td></tr>
+<tr><td>Thrust-to-weight implied by hover</td><td><b>3.29 </b></td><td><span class="pill MEASURED">MEASURED</span></td><td><span class="mono">q450-hover-20261202T002840Z-b61ce9</span> <span class="mono muted">metrics.hover_thrust_fraction</span><br><span class="note">1 / measured hover fraction. Confirms the airframe flies at the predicted fraction; it does not test the motor and prop thrust estimate, which SIH takes as given.</span></td></tr>
+<tr><td>Hover power (design estimate)</td><td><b>134.0 W</b></td><td><span class="pill UNTRACED">UNTRACED</span></td><td>SIH has no power model and its battery drains on a timer, so no run measures power or endurance</td></tr>
+<tr><td>Hover current (design estimate)</td><td><b>9.06 A</b></td><td><span class="pill UNTRACED">UNTRACED</span></td><td>SIH has no power model and its battery drains on a timer, so no run measures power or endurance</td></tr>
+<tr><td>Endurance (hover) (design estimate)</td><td><b>26.5 min</b></td><td><span class="pill UNTRACED">UNTRACED</span></td><td>SIH has no power model and its battery drains on a timer, so no run measures power or endurance</td></tr>
+<tr><td>Climb to 95 % of 10 m</td><td><b>7.82 s</b></td><td><span class="pill MEASURED">MEASURED</span></td><td><span class="mono">q450-takeoff-20261202T002608Z-b61ce9</span> <span class="mono muted">metrics.time_to_95pct_s</span></td></tr>
+<tr><td>Takeoff overshoot</td><td><b>0.085 m</b></td><td><span class="pill MEASURED">MEASURED</span></td><td><span class="mono">q450-takeoff-20261202T002608Z-b61ce9</span> <span class="mono muted">metrics.overshoot_m</span></td></tr>
+<tr><td>Hover hold, horizontal (truth)</td><td><b>0.9142 m</b></td><td><span class="pill MEASURED">MEASURED</span></td><td><span class="mono">q450-hover-20261202T002840Z-b61ce9</span> <span class="mono muted">metrics.horizontal_max_m</span></td></tr>
+<tr><td>Hover hold, vertical (truth)</td><td><b>0.664 m</b></td><td><span class="pill MEASURED">MEASURED</span></td><td><span class="mono">q450-hover-20261202T002840Z-b61ce9</span> <span class="mono muted">metrics.vertical_max_m</span></td></tr>
+<tr><td>Hover hold, horizontal (PX4 estimate)</td><td><b>0.5987 m</b></td><td><span class="pill MEASURED">MEASURED</span></td><td><span class="mono">q450-hover-20261202T002840Z-b61ce9</span> <span class="mono muted">metrics.estimate_horizontal_max_m</span></td></tr>
+<tr><td>Hover max tilt</td><td><b>3.374 deg</b></td><td><span class="pill MEASURED">MEASURED</span></td><td><span class="mono">q450-hover-20261202T002840Z-b61ce9</span> <span class="mono muted">metrics.tilt_max_deg</span></td></tr>
+<tr><td>Mission cross-track max</td><td><b>2.379 m</b></td><td><span class="pill MEASURED">MEASURED</span></td><td><span class="mono">q450-mission-20261202T003031Z-b61ce9</span> <span class="mono muted">metrics.cross_track_max_m</span></td></tr>
+<tr><td>Mission time to disarm</td><td><b>85.97 s</b></td><td><span class="pill MEASURED">MEASURED</span></td><td><span class="mono">q450-mission-20261202T003031Z-b61ce9</span> <span class="mono muted">metrics.landed_disarmed_s</span></td></tr>
+<tr><td>Mission landing from home</td><td><b>0.274 m</b></td><td><span class="pill MEASURED">MEASURED</span></td><td><span class="mono">q450-mission-20261202T003031Z-b61ce9</span> <span class="mono muted">metrics.landing_from_home_m</span></td></tr>
+<tr><td>Motor-out: failure flagged after</td><td><b>0.62 s</b></td><td><span class="pill MEASURED">MEASURED</span></td><td><span class="mono">q450-motor_out-20261202T003238Z-b61ce9</span> <span class="mono muted">metrics.detect_s</span></td></tr>
+<tr><td>Motor-out: impact from failure point</td><td><b>0.356 m</b></td><td><span class="pill MEASURED">MEASURED</span></td><td><span class="mono">q450-motor_out-20261202T003238Z-b61ce9</span> <span class="mono muted">metrics.impact_radius_m</span></td></tr>
+<tr><td>Motor-out: impact speed</td><td><b>7.13 m/s</b></td><td><span class="pill MEASURED">MEASURED</span></td><td><span class="mono">q450-motor_out-20261202T003238Z-b61ce9</span> <span class="mono muted">metrics.impact_speed_m_s</span></td></tr>
+<tr><td>Low battery: RTL after critical</td><td><b>4.9 s</b></td><td><span class="pill MEASURED">MEASURED</span></td><td><span class="mono">q450-low_battery_rtl-20261202T003412Z-b61ce9</span> <span class="mono muted">metrics.rtl_delay_s</span></td></tr>
+<tr><td>Low battery: landing from home</td><td><b>0.343 m</b></td><td><span class="pill MEASURED">MEASURED</span></td><td><span class="mono">q450-low_battery_rtl-20261202T003412Z-b61ce9</span> <span class="mono muted">metrics.landing_from_home_m</span></td></tr>
+</tbody></table></div></section>
+<section class="panel"><h2>Scope</h2><ul class="scope">
+<li>Simulation only. No real flight hours exist and none are claimed.</li>
+<li>Flown in PX4 SITL with SIH: rigid body, first-order motors, linear thrust, drag, ground contact, PX4&#x27;s simulated sensor noise. Not modelled: prop aerodynamics, battery sag, wind.</li>
+<li>The generated Gazebo model was not flown in these runs.</li>
+<li>PX4 ran with one local patch (SIH honours motor failure injection), diff sha256 <span class="mono">ce23eb860650</span>.</li>
+</ul></section></main>
