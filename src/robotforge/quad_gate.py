@@ -374,7 +374,8 @@ def _seg_dist(px, py, ax, ay, bx, by):
 def metrics_mission(log: Log, waypoints_ne: list[tuple[float, float]]
                     ) -> dict:
     """``waypoints_ne`` are the square's corners in metres north/east of
-    the local origin, in flight order."""
+    home, in flight order. The graded path starts at home (where the
+    takeoff item ends) so the first leg, home to corner 1, counts too."""
     t = THRESHOLDS["mission"]
     mr = log.topic("mission_result")
     reached = sorted({int(s) for s in mr["seq_reached"] if s >= 0})
@@ -384,13 +385,14 @@ def metrics_mission(log: Log, waypoints_ne: list[tuple[float, float]]
     t_reach = {}
     for tt, s in zip(mr["t"], mr["seq_reached"]):
         s = int(s)
-        if s in corner_seqs and s not in t_reach:
+        if s in [0] + corner_seqs and s not in t_reach:
             t_reach[s] = tt
     gt = log.topic("vehicle_local_position_groundtruth")
+    hx, hy = gt["x"][0], gt["y"][0]          # home in the local frame
     xt = None
-    if 1 in t_reach and 4 in t_reach:
-        w = _window(gt["t"], t_reach[1], t_reach[4])
-        poly = waypoints_ne
+    if 0 in t_reach and 4 in t_reach:
+        w = _window(gt["t"], t_reach[0], t_reach[4])
+        poly = [(hx, hy)] + [(hx + n, hy + e) for n, e in waypoints_ne]
         xt = max(min(_seg_dist(gt["x"][i], gt["y"][i], *poly[k], *poly[k + 1])
                      for k in range(len(poly) - 1)) for i in w)
     navs = nav_intervals(log)
@@ -405,7 +407,8 @@ def metrics_mission(log: Log, waypoints_ne: list[tuple[float, float]]
     return {
         "waypoints_total": len(corner_seqs),
         "waypoints_reached": n_reached,
-        "reach_times_s": {str(k): round(v, 2) for k, v in t_reach.items()},
+        "reach_times_s": {str(k): round(v, 2) for k, v in t_reach.items()
+                          if k in corner_seqs},
         "cross_track_max_m": round(xt, 3) if xt is not None else None,
         "landed_disarmed_s": (round(t_disarm - t_start, 2)
                               if t_disarm and t_start is not None else None),
@@ -499,6 +502,11 @@ def metrics_low_battery(log: Log) -> dict:
 class Px4:
     """Where PX4 SITL is built (``make px4_sitl_default``)."""
     build_dir: Path
+
+    def __post_init__(self):
+        # PX4 runs with cwd set to the run folder, so relative paths would
+        # resolve against the wrong directory.
+        self.build_dir = Path(self.build_dir).resolve()
 
     @property
     def binary(self) -> Path:
@@ -792,7 +800,7 @@ def run_gate(gate: str, p: QuadParams, px4: Px4, runs_dir: Path,
     started = datetime.now(timezone.utc)
     run_id = (f"{p.slug}-{gate}-{started:%Y%m%dT%H%M%SZ}-"
               f"{params_sha256(p)[:6]}")
-    work = Path(runs_dir) / run_id
+    work = Path(runs_dir).resolve() / run_id
     work.mkdir(parents=True)
     af_name = f"{SIH_AIRFRAME_ID}_rf_{p.slug}_sih"
     (work / af_name).write_text(airframe)

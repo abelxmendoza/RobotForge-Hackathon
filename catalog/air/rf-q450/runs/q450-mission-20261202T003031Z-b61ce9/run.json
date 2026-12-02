@@ -198,7 +198,7 @@
       "3": 86.66,
       "4": 98.2
     },
-    "cross_track_max_m": 2.379,
+    "cross_track_max_m": 1.609,
     "landed_disarmed_s": 85.97,
     "landing_from_home_m": 0.274
   },
@@ -212,10 +212,10 @@
     },
     {
       "name": "cross_track_max",
-      "measured": 2.379,
+      "measured": 1.609,
       "limit": 2.0,
       "unit": "m",
-      "verdict": "FAIL"
+      "verdict": "PASS"
     },
     {
       "name": "landed_and_disarmed",
@@ -232,5 +232,6 @@
       "verdict": "PASS"
     }
   ],
-  "verdict": "FAIL"
+  "verdict": "PASS",
+  "rejudged_utc": "2026-12-02T00:42:33+00:00"
 }

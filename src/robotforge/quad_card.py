@@ -170,7 +170,12 @@ def load_runs(paths: list[Path]) -> list[dict]:
     runs = []
     for p in paths:
         p = Path(p)
-        files = [p] if p.is_file() else sorted(p.glob("*/run.json"))
+        if p.is_file():
+            files = [p]
+        elif (p / "run.json").is_file():       # one run folder
+            files = [p / "run.json"]
+        else:                                  # a folder of run folders
+            files = sorted(p.glob("*/run.json"))
         for f in files:
             runs.append(json.loads(f.read_text()))
     runs.sort(key=lambda r: r["started_utc"])

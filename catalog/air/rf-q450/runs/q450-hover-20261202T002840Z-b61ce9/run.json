@@ -211,5 +211,6 @@
       "note": "measured 0.304, estimate 0.304"
     }
   ],
-  "verdict": "FAIL"
+  "verdict": "FAIL",
+  "rejudged_utc": "2026-12-02T00:42:32+00:00"
 }

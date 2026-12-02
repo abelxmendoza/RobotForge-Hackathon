@@ -223,3 +223,51 @@ def test_card_missing_gate_is_not_run(q):
 def test_hover_math_is_finite(q):
     e = estimate(q)
     assert all(math.isfinite(v) for v in e["inertia_kg_m2"].values())
+
+
+def test_load_runs_accepts_single_run_folder(q, tmp_path):
+    from robotforge.quad_card import load_runs
+    for g in GATES:
+        d = tmp_path / g
+        d.mkdir()
+        (d / "run.json").write_text(json.dumps(_run(q, g, GOOD[g])))
+    one = load_runs([tmp_path / "hover"])
+    assert [r["gate"] for r in one] == ["hover"]
+    assert len(load_runs([tmp_path])) == 5
+
+
+def test_px4_paths_are_absolute(tmp_path, monkeypatch):
+    from robotforge.quad_gate import Px4
+    monkeypatch.chdir(tmp_path)
+    assert Px4(Path("build/px4_sitl_default")).binary.is_absolute()
+
+
+class _FakeLog:
+    """Minimal stand-in for a ULog: a straight first leg that wanders."""
+    def __init__(self, first_leg_offset):
+        t, x, y = [], [], []
+        for i in range(41):                     # home -> corner 1 (north)
+            t.append(10 + i * 0.5)
+            x.append(float(i))
+            y.append(first_leg_offset if 5 < i < 35 else 0.0)
+        for (n, e) in [(40, 40), (0, 40), (0, 0)]:
+            t.append(t[-1] + 10)
+            x.append(float(n))
+            y.append(float(e))
+        self._gt = {"t": t, "x": x, "y": y, "z": [0.0] * len(t)}
+        self._mr = {"t": [10, t[40], t[41], t[42], t[43]],
+                    "seq_reached": [0, 1, 2, 3, 4]}
+
+    def topic(self, name):
+        return {"mission_result": self._mr,
+                "vehicle_local_position_groundtruth": self._gt}[name]
+
+
+def test_mission_cross_track_includes_first_leg(monkeypatch):
+    from robotforge import quad_gate
+    monkeypatch.setattr(quad_gate, "nav_intervals", lambda log: [])
+    sq = quad_gate.mission_square(40.0)
+    assert quad_gate.metrics_mission(_FakeLog(0.0), sq)[
+        "cross_track_max_m"] == pytest.approx(0.0)
+    assert quad_gate.metrics_mission(_FakeLog(20.0), sq)[
+        "cross_track_max_m"] == pytest.approx(20.0)

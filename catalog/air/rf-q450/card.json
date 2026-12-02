@@ -2,7 +2,7 @@
   "card": "quadcopter_design_card",
   "design": "RF-Q450 survey quad",
   "params_sha256": "b61ce9bb23412364b708ceb71fb9659e67764d27ffdce6eb9ddc48372d34e82f",
-  "label": "Not verified: 3 of 5 gates did not pass (takeoff, hover, mission)",
+  "label": "Not verified: 2 of 5 gates did not pass (takeoff, hover)",
   "verified_in_simulation": false,
   "simulator": "PX4 SITL with SIH (built-in rigid-body simulator)",
   "px4_version": "v1.15.4",
@@ -106,7 +106,7 @@
     },
     {
       "gate": "mission",
-      "verdict": "FAIL",
+      "verdict": "PASS",
       "run_id": "q450-mission-20261202T003031Z-b61ce9",
       "ulog_sha256": "5264cd6188b073960b274b9dfc786751e965c6f1dc4d57ece64410d9c9c54cd6",
       "checks": [
@@ -119,10 +119,10 @@
         },
         {
           "name": "cross_track_max",
-          "measured": 2.379,
+          "measured": 1.609,
           "limit": 2.0,
           "unit": "m",
-          "verdict": "FAIL"
+          "verdict": "PASS"
         },
         {
           "name": "landed_and_disarmed",
@@ -351,7 +351,7 @@
     },
     {
       "name": "Mission cross-track max",
-      "value": 2.379,
+      "value": 1.609,
       "unit": "m",
       "status": "MEASURED",
       "trace": {

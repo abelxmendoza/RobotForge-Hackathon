@@ -187,5 +187,6 @@
       "verdict": "FAIL"
     }
   ],
-  "verdict": "FAIL"
+  "verdict": "FAIL",
+  "rejudged_utc": "2026-12-02T00:42:34+00:00"
 }
