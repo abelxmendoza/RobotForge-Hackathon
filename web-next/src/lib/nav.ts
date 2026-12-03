@@ -21,6 +21,7 @@ export const WORKSHOP_TABS = ['overview', 'build', 'wiring', 'specs', 'checks'] 
 
 const PAGES: { match: string[]; route: string; label: string }[] = [
   { match: ['build guide', 'guide', 'step by step', 'build steps', 'how to build a rover', 'arduino', 'esp32', 'arena'], route: '/build/', label: 'the step-by-step build guide' },
+  { match: ['print in place', 'print-in-place', 'print in place robot', 'tpu joints', 'print a robot', '3d print a robot'], route: '/print/', label: 'the print-in-place robot' },
   { match: ['designer', 'rover designer', 'design a rover', 'rover design', 'robot designer'], route: '/garage/#rover-design', label: 'the Workshop rover designer' },
   { match: ['robodex', 'robots', 'robot index', 'catalogue of robots'], route: '/robots/', label: 'the Robodex' },
   { match: ['parts', 'parts catalogue', 'parts catalog', 'kit', 'components catalogue'], route: '/kit/', label: 'the parts catalogue' },

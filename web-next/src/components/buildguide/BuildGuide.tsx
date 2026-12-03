@@ -146,7 +146,7 @@ export default function BuildGuide() {
       </nav>
 
       <p className="faint g-small bg-foot">
-        A generic hobby kit, drawn from simple shapes; sizes are typical, not measured. Own a different robot? <Link href="/garage/">Open the Workshop</Link> or try <Link href="/simulator/">Omega1’s simulator</Link>.
+        A generic hobby kit, drawn from simple shapes; sizes are typical, not measured. Own a different robot? <Link href="/garage/">Open the Workshop</Link> or try <Link href="/simulator/">Omega1’s simulator</Link>. Want one with no screws? <Link href="/print/">Print a robot in one go</Link>.
       </p>
     </div>
   );

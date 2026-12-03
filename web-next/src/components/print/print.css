@@ -1,0 +1,30 @@
+/* Print-in-place robot (/print/). Uses the app's tokens; nothing here is global. */
+.pip{display:grid;gap:16px;min-width:0}
+.pip .page-head{margin-bottom:0}
+.pip-grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,340px);align-items:start}
+@media (max-width:860px){.pip-grid{grid-template-columns:minmax(0,1fr)}}
+.pip-stage,.pip-side{display:grid;gap:12px;min-width:0;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);padding:14px}
+.pip-view{position:relative;height:min(62vh,520px);min-height:300px;border-radius:var(--r-md);overflow:hidden;background:#0b1520}
+.pip-view canvas{display:block;width:100%;height:100%;touch-action:none}
+.pip-nogl{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:var(--text-muted)}
+.pip-field{display:grid;gap:6px;font-size:var(--fs-sm);color:var(--text-muted)}
+.pip-field b{color:var(--text);font-family:var(--readout);font-weight:600}
+.pip-field input[type=range]{width:100%;accent-color:var(--accent)}
+.pip-seg{display:flex;gap:6px;flex-wrap:wrap}
+.pip-key{margin:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:var(--fs-xs);color:var(--text-muted)}
+.pip-key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-left:6px}
+.pip-verdict{font-weight:700;padding:8px 10px;border-radius:var(--r-sm)}
+.pip-verdict.pass{color:var(--pass);background:var(--pass-soft)}
+.pip-verdict.warn{color:var(--marginal);background:var(--marginal-soft)}
+.pip-verdict.fail{color:var(--fail);background:var(--fail-soft)}
+.pip-checks{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:var(--fs-sm)}
+.pip-checks li{display:flex;gap:8px;align-items:baseline;color:var(--text-muted)}
+.pip-checks b{color:var(--text);font-weight:600}
+.pip-icon{flex:0 0 18px;height:18px;border-radius:50%;display:grid;place-items:center;font:700 11px/1 var(--mono)}
+.pip-checks .pass .pip-icon{color:var(--pass);background:var(--pass-soft)}
+.pip-checks .warn .pip-icon{color:var(--marginal);background:var(--marginal-soft)}
+.pip-checks .fail .pip-icon{color:var(--fail);background:var(--fail-soft)}
+.pip-stats,.pip-note,.pip-foot{margin:0;font-size:var(--fs-xs);color:var(--text-faint)}
+.pip-link{background:none;border:0;padding:0;color:var(--accent);font:inherit;cursor:pointer}
+.pip-sources{margin:0;padding-left:18px;font-size:var(--fs-xs);color:var(--text-muted);display:grid;gap:4px;overflow-wrap:anywhere}
+.pip-seg .btn[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
