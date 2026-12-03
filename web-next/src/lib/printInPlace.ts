@@ -184,9 +184,15 @@ export function layoutRobot(input: Partial<PrintDesign> = {}): PrintLayout {
       { part: lower, pocket: { min: [nx0, r2(y0 - notch), r2(zBed + neck)], max: [nx1, r2(y0), r2(D / 2)] } },
       { part: upper, pocket: { min: [nx0, r2(y1), r2(zBed + neck)], max: [nx1, r2(y1 + notch), r2(D / 2)] } },
     );
-    joints.push({ id, name, parent: child === upper ? lower : upper, child, block: blk, pivot: [r2(cx), r2((y0 + y1) / 2), r2(zBed + t / 2)], axis: 'x', rangeDeg: forward });
+    // If the relief is narrower than where the shells meet, the uncut
+    // full-depth strips beside it touch first.
+    const contact = Math.min(boxSize(a.box)[0], boxSize(b.box)[0]);
+    const range = notchW < contact - 0.05 ? Math.min(forward, bendRangeDeg(g / 2, D - t / 2)) : forward;
+    joints.push({ id, name, parent: child === upper ? lower : upper, child, block: blk, pivot: [r2(cx), r2((y0 + y1) / 2), r2(zBed + t / 2)], axis: 'x', rangeDeg: range });
   };
-  vertical('neck', 'Neck', 'head', 'torso', 'head', 0.75 * headW);
+  // The neck relief spans the whole head, unless that would run into the
+  // shoulder TPU in the torso (very small robots); then the range says so.
+  vertical('neck', 'Neck', 'head', 'torso', 'head', Math.min(headW, torsoW - 2 * (EMBED_MM + 0.5)));
   for (const [s, sx] of [['l', -1], ['r', 1]] as const) {
     const side = s === 'l' ? 'Left' : 'Right';
     vertical(`elbow_${s}`, `${side} elbow`, `upper_${s}`, `fore_${s}`, `fore_${s}`, armW);
@@ -214,7 +220,10 @@ export function layoutRobot(input: Partial<PrintDesign> = {}): PrintLayout {
       if (inter) p.pockets.push(inter);
     }
   }
-  for (const n of notches) part(n.part).pockets.push(n.pocket);
+  for (const n of notches) {
+    const inside = intersect(part(n.part).box, n.pocket);
+    if (inside) part(n.part).pockets.push(inside);
+  }
   const all = [...parts.map((p) => p.box), ...joints.map((j) => j.block)];
   const lo = [0, 1, 2].map((i) => Math.min(...all.map((b) => b.min[i])));
   const hi = [0, 1, 2].map((i) => Math.max(...all.map((b) => b.max[i])));

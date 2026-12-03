@@ -27,6 +27,8 @@ function foldSign(id: string, childBelow: boolean): number {
 function Viewer({ layout, bend }: { layout: PrintLayout; bend: number }) {
   const host = useRef<HTMLDivElement>(null);
   const pose = useRef<(b: number) => void>(() => {});
+  const bendNow = useRef(bend);
+  bendNow.current = bend;
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
@@ -92,7 +94,7 @@ function Viewer({ layout, bend }: { layout: PrintLayout; bend: number }) {
         };
         for (const p of layout.parts) solve(p.id);
       };
-      pose.current(0);
+      pose.current(bendNow.current);
       const size = Math.max(sx, sy, sz);
       camera.position.set(size * 1.1, sy * 0.75, size * 1.9); controls.target.set(0, sy / 2, 0); controls.update();
       const resize = () => { const w = el.clientWidth, h = el.clientHeight; renderer.setSize(w, h); camera.aspect = w / Math.max(h, 1); camera.updateProjectionMatrix(); };

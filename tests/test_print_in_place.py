@@ -91,6 +91,13 @@ out.checks = {
   base: st({}), big: st({ heightMm: 300 }), thin: st({ jointThickMm: 0.6 }), mid: st({ jointThickMm: 1 }),
   pla: st({ rigid: 'PLA' }), soft: st({ flex: 'TPU 75A' }), tight: st({ heightMm: 80, jointGapMm: 1, jointThickMm: 4 }),
 };
+out.neck = [{}, { heightMm: 80 }].map((d) => {
+  const L = p.layoutRobot(d);
+  const head = L.parts.find((q) => q.id === 'head');
+  const relief = head.pockets.filter((k) => k.max[2] >= head.box.max[2] - 1e-6);
+  return { neck: L.joints.find((j) => j.id === 'neck').rangeDeg, knee: L.joints.find((j) => j.id === 'knee_l').rangeDeg,
+           full: relief.length === 1 && Math.abs((relief[0].max[0] - relief[0].min[0]) - p.boxSize(head.box)[0]) < 1e-6 };
+});
 out.sources = p.printChecks({}).map((c) => c.source);
 out.clamp = p.clampDesign({ heightMm: 9999, jointGapMm: -1, jointThickMm: NaN, rigid: 'ABS', flex: 'x' });
 out.files = z.build3mfFiles({ rigid: 'PLA', flex: 'TPU 75A' });
@@ -151,6 +158,17 @@ def test_layout_is_clean_and_watertight():
         assert L["vol"] > 0 and L["flexVol"] > 0, d
         assert L["minZ"] == 0, d  # lying on the bed
         assert all(0 < r < 180 for r in L["ranges"]), d
+
+
+def test_neck_range_is_honest():
+    o = out()
+    if not o:
+        return
+    base, tiny = o["neck"]
+    # Default: the relief spans the whole head, so the neck folds as far as the knee.
+    assert base["full"] and base["neck"] == base["knee"]
+    # Too small to cut the full width: the uncut strips limit the range, and it says so.
+    assert not tiny["full"] and tiny["neck"] < tiny["knee"]
 
 
 def test_checks_catch_what_cannot_print():
