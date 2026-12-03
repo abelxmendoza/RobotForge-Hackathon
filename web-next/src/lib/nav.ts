@@ -23,6 +23,7 @@ const PAGES: { match: string[]; route: string; label: string }[] = [
   { match: ['build guide', 'guide', 'step by step', 'build steps', 'how to build a rover', 'arduino', 'esp32', 'arena'], route: '/build/', label: 'the step-by-step build guide' },
   { match: ['designer', 'rover designer', 'design a rover', 'rover design', 'robot designer'], route: '/garage/#rover-design', label: 'the Workshop rover designer' },
   { match: ['robodex', 'robots', 'robot index', 'catalogue of robots'], route: '/robots/', label: 'the Robodex' },
+  { match: ['budget humanoids', 'humanoids', 'cheap humanoids', 'open-source humanoids', 'open source humanoids'], route: '/humanoids/', label: 'Budget humanoids' },
   { match: ['parts', 'parts catalogue', 'parts catalog', 'kit', 'components catalogue'], route: '/kit/', label: 'the parts catalogue' },
   { match: ['evidence'], route: '/evidence/', label: 'the Evidence page' },
   { match: ['demo'], route: '/demo/', label: 'the Demo' },

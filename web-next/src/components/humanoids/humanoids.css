@@ -1,0 +1,25 @@
+/* Budget humanoids (/humanoids/). Uses the app's tokens; nothing here is global. */
+.oh{display:grid;gap:16px;min-width:0}
+.oh .page-head{margin-bottom:0}
+.oh-filters{display:flex;gap:8px;flex-wrap:wrap}
+.oh-list{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.oh-row{display:flex;gap:12px;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);padding:14px 16px;min-width:0}
+.oh-rank{font-family:var(--readout);color:var(--text-faint);font-size:var(--fs-sm);min-width:1.6em;padding-top:3px}
+.oh-main{display:grid;gap:8px;min-width:0;flex:1}
+.oh-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.oh-top h2{margin:0;font-size:var(--fs-md);line-height:1.25}
+.oh-cost{font-family:var(--readout);color:var(--accent);font-size:var(--fs-lg);white-space:nowrap}
+.oh-kind{margin:0;color:var(--text-muted);font-size:var(--fs-xs)}
+.oh-files{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px}
+.oh-file{font-size:12px;padding:2px 8px;border-radius:999px;border:1px dashed var(--border);color:var(--text-faint);cursor:help}
+.oh-file.on{border-style:solid;border-color:var(--pass);color:var(--pass);background:var(--pass-soft)}
+.oh-file.cad.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);font-weight:600}
+.oh-score{display:flex;align-items:center;gap:8px;font-size:var(--fs-xs);color:var(--text-muted)}
+.oh-bar{flex:0 0 90px;height:6px;border-radius:3px;background:var(--surface-3);overflow:hidden}
+.oh-bar i{display:block;height:100%;background:var(--accent)}
+.oh-meta{margin:0;font-size:var(--fs-xs);color:var(--text-faint);overflow-wrap:anywhere}
+.oh-check{display:grid;gap:6px;justify-items:start}
+.oh-live{display:grid;gap:6px;padding:8px 10px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:var(--r-sm);width:100%;box-sizing:border-box}
+.oh-live-head{font-size:var(--fs-xs);color:var(--text-muted)}
+.oh-err{font-size:var(--fs-xs);color:var(--marginal)}
+.oh-foot{margin:0;font-size:var(--fs-xs);color:var(--text-faint)}

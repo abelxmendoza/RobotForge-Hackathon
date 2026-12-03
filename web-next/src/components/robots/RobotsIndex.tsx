@@ -135,7 +135,8 @@ export default function RobotsIndex() {
           <p className="lede">
             Every robot RobotForge knows. The tag on each card says where its
             numbers come from.{" "}
-            <Link href="/import/">Import a robot from GitHub →</Link>
+            <Link href="/import/">Import a robot from GitHub →</Link>{" "}
+            <Link href="/humanoids/">Budget humanoids →</Link>
           </p>
         </div>
       </div>
