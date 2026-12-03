@@ -139,7 +139,10 @@ def test_good_metrics_pass(gate, q):
 
 @pytest.mark.parametrize("gate,key,bad", [
     ("takeoff", "overshoot_m", 2.0),
-    ("hover", "horizontal_max_m", 0.9),
+    ("hover", "horizontal_max_m", 1.9),
+    ("hover", "vertical_max_m", 1.2),
+    ("takeoff", "tilt_max_deg", 12.0),
+    ("low_battery_rtl", "rtl_delay_s", 6.5),
     ("hover", "hover_thrust_fraction", 0.45),
     ("mission", "waypoints_reached", 3),
     ("mission", "cross_track_max_m", None),
@@ -196,7 +199,7 @@ def test_card_all_pass_is_verified(q):
 
 def test_card_with_a_failed_gate_is_not_verified(q):
     runs = [_run(q, g, GOOD[g]) for g in GATES]
-    runs[1] = _run(q, "hover", dict(GOOD["hover"], horizontal_max_m=0.9))
+    runs[1] = _run(q, "hover", dict(GOOD["hover"], horizontal_max_m=1.9))
     card = build_card(q, runs)
     assert not card["verified_in_simulation"]
     assert "hover" in card["label"] and "Verified" not in card["label"]
@@ -271,3 +274,19 @@ def test_mission_cross_track_includes_first_leg(monkeypatch):
         "cross_track_max_m"] == pytest.approx(0.0)
     assert quad_gate.metrics_mission(_FakeLog(20.0), sq)[
         "cross_track_max_m"] == pytest.approx(20.0)
+
+
+def test_adopted_limits():
+    # Adopted by Abel 2026-12-03 from 4 runs per gate.
+    assert THRESHOLDS["hover"]["horizontal_max_m"] == 1.5
+    assert THRESHOLDS["hover"]["vertical_max_m"] == 1.0
+    assert THRESHOLDS["hover"]["tilt_max_deg"] == 5.0
+    assert THRESHOLDS["low_battery_rtl"]["rtl_delay_max_s"] == 6.0
+
+
+def test_ground_tilt_is_reported_not_graded():
+    m = dict(GOOD["takeoff"], tilt_on_ground_max_deg=12.2)
+    checks = judge("takeoff", m)
+    ground = next(c for c in checks if c["name"] == "tilt_on_ground")
+    assert ground["verdict"] == "INFO"
+    assert verdict_of(checks) == "PASS"

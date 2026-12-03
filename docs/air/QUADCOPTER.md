@@ -67,15 +67,21 @@ thresholds) and the ULog whose sha256 `run.json` records.
 
 | Gate | Flight | Graded |
 | --- | --- | --- |
-| takeoff | climb to 10 m | final altitude error ≤ 0.5 m, 95 % in ≤ 15 s, overshoot ≤ 1 m, tilt ≤ 10° |
-| hover | 30 s hold at 10 m, from 5 s after takeoff | horizontal ≤ 0.5 m, vertical ≤ 0.3 m, tilt ≤ 3° (ground truth); hover fraction within 15 % of the estimate |
+| takeoff | climb to 10 m | final altitude error ≤ 0.5 m, 95 % in ≤ 15 s, overshoot ≤ 1 m, tilt ≤ 10° from liftoff (spool-up tilt on the ground reported, not graded) |
+| hover | 30 s hold at 10 m, from 5 s after takeoff | horizontal ≤ 1.5 m, vertical ≤ 1.0 m, tilt ≤ 5° (ground truth); hover fraction within 15 % of the estimate |
 | mission | 40 m square at 15 m, then RTL | 4/4 waypoints, cross-track ≤ 2 m, disarmed ≤ 240 s, lands ≤ 1.5 m from home |
 | motor_out | motor 1 cut at 30 m | PX4 flags the failure ≤ 3 s; impact ≤ 30 m from the failure point. Impact speed reported, not graded |
-| low_battery_rtl | hold 60 m out while the battery drains | RTL only once battery ≤ low threshold, ≤ 5 s after critical, lands ≤ 2 m from home |
+| low_battery_rtl | hold 60 m out while the battery drains | RTL only once battery ≤ low threshold, ≤ 6 s after critical, lands ≤ 2 m from home |
 
-**Thresholds are PROPOSED.** They were written down on 2026-12-02 before the
-first flight and are not changed to make a design pass. They wait on Abel's
-adoption, as the G1 stand thresholds did.
+**Thresholds were adopted by Abel on 2026-12-03.** They were written down on
+2026-12-02 before the first flight. After 4 runs per gate he adopted them with
+three changes: hover limits widened from 0.5 m / 0.3 m / 3° to 1.5 m / 1.0 m /
+5° (SIH's simulated sensor noise moves PX4's own estimate about 0.6 m, so the
+truth track can't hold 0.5 m), takeoff tilt graded from liftoff (one run in
+four tipped 12° on the ground during spool-up), and the low-battery RTL delay
+raised from 5 s to 6 s (PX4 waits its own 5 s `COM_BAT_ACT_T` grace before
+acting, so runs landed at 4.7 to 5.1 s). They are not changed to make a
+design pass.
 
 **Motor-out on a quadcopter.** A quad cannot keep flying on three motors under
 stock PX4 (yaw is lost). The gate grades containment: the failure is flagged

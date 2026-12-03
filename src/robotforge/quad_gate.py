@@ -10,8 +10,11 @@ points at one log file.
 
 Gates and thresholds
 --------------------
-Thresholds were written down before the first run (2026-12-02) and are
-PROPOSED: they wait on Abel's adoption, like the G1 stand thresholds did.
+Thresholds were written down before the first run (2026-12-02) as
+PROPOSED. Abel adopted them on 2026-12-03 with three changes taken from
+4 runs per gate: hover limits 1.5 m / 1.0 m / 5 deg, takeoff tilt measured
+from liftoff (not during spool-up on the ground), RTL delay up to 6 s
+(PX4's own COM_BAT_ACT_T grace is 5 s).
 
 takeoff   climb to 10 m: final altitude error, time to 95 %, overshoot,
           largest tilt during the climb.
@@ -69,14 +72,14 @@ from .quad import (SIH_AIRFRAME_ID, QuadParams, estimate, params_sha256,
 
 GATES = ("takeoff", "hover", "mission", "motor_out", "low_battery_rtl")
 
-# PROPOSED thresholds, fixed before the first run on 2026-12-02.
+# Adopted by Abel on 2026-12-03 (proposed 2026-12-02 before the first run).
 THRESHOLDS = {
     "takeoff": {"target_alt_m": 10.0, "alt_error_max_m": 0.5,
                 "time_to_95pct_max_s": 15.0, "overshoot_max_m": 1.0,
                 "tilt_max_deg": 10.0},
     "hover": {"alt_m": 10.0, "window_s": 30.0, "settle_s": 5.0,
-              "horizontal_max_m": 0.5, "vertical_max_m": 0.3,
-              "tilt_max_deg": 3.0, "hover_fraction_rel_err_max": 0.15},
+              "horizontal_max_m": 1.5, "vertical_max_m": 1.0,
+              "tilt_max_deg": 5.0, "hover_fraction_rel_err_max": 0.15},
     "mission": {"alt_m": 15.0, "side_m": 40.0, "cross_track_max_m": 2.0,
                 "time_limit_s": 240.0, "landing_from_home_max_m": 1.5},
     "motor_out": {"alt_m": 30.0, "detect_max_s": 3.0,
@@ -84,7 +87,7 @@ THRESHOLDS = {
     "low_battery_rtl": {"alt_m": 20.0, "offset_m": 60.0,
                         "drain_s": 90.0, "floor_pct": 0.0,
                         "emergency_thr": 0.01,
-                        "rtl_delay_max_s": 5.0,
+                        "rtl_delay_max_s": 6.0,
                         "landing_from_home_max_m": 2.0,
                         "time_limit_s": 300.0},
 }
@@ -136,8 +139,11 @@ def judge(gate: str, m: dict, est: dict | None = None) -> list[dict]:
             check("overshoot", m["overshoot_m"], t["overshoot_max_m"], "m",
                   m["overshoot_m"] <= t["overshoot_max_m"]),
             check("tilt_during_climb", m["tilt_max_deg"], t["tilt_max_deg"],
-                  "deg", m["tilt_max_deg"] <= t["tilt_max_deg"]),
-        ]
+                  "deg", m["tilt_max_deg"] <= t["tilt_max_deg"],
+                  "from liftoff (altitude above 0.1 m)"),
+        ] + ([check("tilt_on_ground", m["tilt_on_ground_max_deg"], None,
+                    "deg", None, "spool-up before liftoff, not graded")]
+             if "tilt_on_ground_max_deg" in m else [])
     if gate == "hover":
         out = [
             check("horizontal_excursion", m["horizontal_max_m"],
@@ -302,9 +308,16 @@ def metrics_takeoff(log: Log) -> dict:
     win = _window(gt["t"], t_to, end)
     final = _window(gt["t"], end - 2.0, end)
     att = log.topic("vehicle_attitude_groundtruth")
-    aw = _window(att["t"], t_to, gt["t"][i95] if i95 is not None else end)
-    tilt = max((_tilt_deg(att["q[0]"][i], att["q[1]"][i], att["q[2]"][i],
-                          att["q[3]"][i]) for i in aw), default=0.0)
+    t_lift = gt["t"][i_lift] if i_lift is not None else t_to
+    t_climb_end = gt["t"][i95] if i95 is not None else end
+
+    def max_tilt(t0, t1):
+        return max((_tilt_deg(att["q[0]"][i], att["q[1]"][i],
+                              att["q[2]"][i], att["q[3]"][i])
+                    for i in _window(att["t"], t0, t1)), default=0.0)
+    # Graded tilt starts at liftoff; spool-up on the ground is reported.
+    tilt = max_tilt(t_lift, t_climb_end)
+    tilt_ground = max_tilt(t_to, t_lift)
     return {
         "t_takeoff_cmd_s": round(t_to, 2),
         "time_to_95pct_s": (round(gt["t"][i95] - gt["t"][i_lift], 2)
@@ -316,6 +329,7 @@ def metrics_takeoff(log: Log) -> dict:
         "final_alt_error_m": round(
             sum(rel[i] for i in final) / len(final) - target, 3),
         "tilt_max_deg": round(tilt, 2),
+        "tilt_on_ground_max_deg": round(tilt_ground, 2),
     }
 
 
@@ -849,8 +863,8 @@ def run_gate(gate: str, p: QuadParams, px4: Px4, runs_dir: Path,
             "airframe_sha256": hashlib.sha256(airframe.encode()).hexdigest(),
             "harness_params": HARNESS_PARAMS,
             "thresholds": THRESHOLDS[gate],
-            "thresholds_status": "PROPOSED (fixed 2026-12-02 before the "
-                                 "first run; awaiting Abel's adoption)",
+            "thresholds_status": "ADOPTED by Abel 2026-12-03 (proposed "
+                                 "2026-12-02 before the first run)",
         },
         "flight_events": f.events if f else [],
         "context": ctx,
