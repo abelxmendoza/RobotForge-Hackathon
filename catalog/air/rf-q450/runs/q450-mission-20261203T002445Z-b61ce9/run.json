@@ -1,9 +1,9 @@
 {
-  "run_id": "q450-mission-20261202T003031Z-b61ce9",
+  "run_id": "q450-mission-20261203T002445Z-b61ce9",
   "gate": "mission",
   "design": "RF-Q450 survey quad",
   "params_sha256": "b61ce9bb23412364b708ceb71fb9659e67764d27ffdce6eb9ddc48372d34e82f",
-  "started_utc": "2026-12-02T00:30:31+00:00",
+  "started_utc": "2026-12-03T00:24:45+00:00",
   "provenance": {
     "simulator": "PX4 SITL with SIH (built-in rigid-body simulator)",
     "px4_version": "v1.15.4",
@@ -30,7 +30,7 @@
       "time_limit_s": 240.0,
       "landing_from_home_max_m": 1.5
     },
-    "thresholds_status": "PROPOSED (fixed 2026-12-02 before the first run; awaiting Abel's adoption)"
+    "thresholds_status": "ADOPTED by Abel 2026-12-03 (proposed 2026-12-02 before the first run)"
   },
   "flight_events": [
     {
@@ -54,87 +54,87 @@
       "event": "param COM_DISARM_LAND = 2.0"
     },
     {
-      "t_wall_s": 2.01,
+      "t_wall_s": 2.02,
       "event": "mission uploaded (6 items)"
     },
     {
-      "t_wall_s": 2.02,
+      "t_wall_s": 2.03,
       "event": "cmd 400 -> 1"
     },
     {
-      "t_wall_s": 4.03,
+      "t_wall_s": 4.05,
       "event": "cmd 400 -> 1"
     },
     {
-      "t_wall_s": 6.05,
+      "t_wall_s": 6.07,
       "event": "cmd 400 -> 1"
     },
     {
-      "t_wall_s": 8.06,
+      "t_wall_s": 8.09,
       "event": "cmd 400 -> 1"
     },
     {
-      "t_wall_s": 10.08,
+      "t_wall_s": 10.11,
       "event": "cmd 400 -> 1"
     },
     {
-      "t_wall_s": 12.09,
+      "t_wall_s": 12.12,
       "event": "cmd 400 -> 1"
     },
     {
-      "t_wall_s": 14.11,
+      "t_wall_s": 14.15,
       "event": "cmd 400 -> 1"
     },
     {
-      "t_wall_s": 16.13,
+      "t_wall_s": 16.18,
       "event": "cmd 400 -> 1"
     },
     {
-      "t_wall_s": 18.14,
+      "t_wall_s": 18.19,
       "event": "cmd 400 -> 1"
     },
     {
-      "t_wall_s": 20.16,
+      "t_wall_s": 20.21,
       "event": "cmd 400 -> 1"
     },
     {
-      "t_wall_s": 22.17,
+      "t_wall_s": 22.24,
       "event": "cmd 400 -> 1"
     },
     {
-      "t_wall_s": 24.19,
+      "t_wall_s": 24.25,
       "event": "cmd 400 -> 1"
     },
     {
-      "t_wall_s": 26.21,
+      "t_wall_s": 26.27,
       "event": "cmd 400 -> 1"
     },
     {
-      "t_wall_s": 28.23,
+      "t_wall_s": 28.29,
       "event": "cmd 400 -> 1"
     },
     {
-      "t_wall_s": 30.25,
+      "t_wall_s": 30.31,
       "event": "cmd 400 -> 1"
     },
     {
-      "t_wall_s": 32.26,
+      "t_wall_s": 32.32,
       "event": "cmd 400 -> 1"
     },
     {
-      "t_wall_s": 34.27,
+      "t_wall_s": 34.35,
       "event": "cmd 400 -> 1"
     },
     {
-      "t_wall_s": 36.29,
+      "t_wall_s": 36.37,
       "event": "cmd 400 -> 0"
     },
     {
-      "t_wall_s": 36.3,
+      "t_wall_s": 36.38,
       "event": "cmd 300 -> 0"
     },
     {
-      "t_wall_s": 124.11,
+      "t_wall_s": 122.27,
       "event": "mission flight ended (disarmed)"
     }
   ],
@@ -185,22 +185,22 @@
     ]
   },
   "ulog": {
-    "file": "px4/log/2026-12-02/00_30_31.ulg",
-    "sha256": "5264cd6188b073960b274b9dfc786751e965c6f1dc4d57ece64410d9c9c54cd6",
-    "bytes": 29189696
+    "file": "px4/log/2026-12-03/00_24_46.ulg",
+    "sha256": "e62651c58b902fd8b2c29bd6916da636c81279a1886fbd1f3d4030b4fc511eaa",
+    "bytes": 29033384
   },
   "metrics": {
     "waypoints_total": 4,
     "waypoints_reached": 4,
     "reach_times_s": {
-      "1": 64.68,
-      "2": 76.27,
-      "3": 86.66,
-      "4": 98.2
+      "1": 65.56,
+      "2": 76.9,
+      "3": 87.69,
+      "4": 99.08
     },
-    "cross_track_max_m": 1.609,
-    "landed_disarmed_s": 85.97,
-    "landing_from_home_m": 0.274
+    "cross_track_max_m": 1.32,
+    "landed_disarmed_s": 84.92,
+    "landing_from_home_m": 0.311
   },
   "checks": [
     {
@@ -212,26 +212,25 @@
     },
     {
       "name": "cross_track_max",
-      "measured": 1.609,
+      "measured": 1.32,
       "limit": 2.0,
       "unit": "m",
       "verdict": "PASS"
     },
     {
       "name": "landed_and_disarmed",
-      "measured": 85.97,
+      "measured": 84.92,
       "limit": 240.0,
       "unit": "s",
       "verdict": "PASS"
     },
     {
       "name": "landing_from_home",
-      "measured": 0.274,
+      "measured": 0.311,
       "limit": 1.5,
       "unit": "m",
       "verdict": "PASS"
     }
   ],
-  "verdict": "PASS",
-  "rejudged_utc": "2026-12-02T00:42:33+00:00"
+  "verdict": "PASS"
 }
