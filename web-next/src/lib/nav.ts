@@ -24,6 +24,7 @@ const PAGES: { match: string[]; route: string; label: string }[] = [
   { match: ['print in place', 'print-in-place', 'print in place robot', 'tpu joints', 'print a robot', '3d print a robot'], route: '/print/', label: 'the print-in-place robot' },
   { match: ['designer', 'rover designer', 'design a rover', 'rover design', 'robot designer'], route: '/garage/#rover-design', label: 'the Workshop rover designer' },
   { match: ['robodex', 'robots', 'robot index', 'catalogue of robots'], route: '/robots/', label: 'the Robodex' },
+  { match: ['budget humanoids', 'humanoids', 'cheap humanoids', 'open-source humanoids', 'open source humanoids'], route: '/humanoids/', label: 'Budget humanoids' },
   { match: ['parts', 'parts catalogue', 'parts catalog', 'kit', 'components catalogue'], route: '/kit/', label: 'the parts catalogue' },
   { match: ['evidence'], route: '/evidence/', label: 'the Evidence page' },
   { match: ['demo'], route: '/demo/', label: 'the Demo' },

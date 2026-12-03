@@ -1,0 +1,215 @@
+{
+  "run_id": "q450-hover-20261203T002257Z-b61ce9",
+  "gate": "hover",
+  "design": "RF-Q450 survey quad",
+  "params_sha256": "b61ce9bb23412364b708ceb71fb9659e67764d27ffdce6eb9ddc48372d34e82f",
+  "started_utc": "2026-12-03T00:22:57+00:00",
+  "provenance": {
+    "simulator": "PX4 SITL with SIH (built-in rigid-body simulator)",
+    "px4_version": "v1.15.4",
+    "px4_patch": {
+      "diff_sha256": "ce23eb860650ca028118a26b9055d997fcd01d78bbb414ad8e259fc9fa0db788",
+      "files": [
+        "src/modules/simulation/simulator_sih/sih.cpp",
+        "src/modules/simulation/simulator_sih/sih.hpp"
+      ]
+    },
+    "sim_speed_factor": 1.0,
+    "airframe_file": "22100_rf_q450_sih",
+    "airframe_sha256": "341f00ad0d55df4c7beb37c362cd2cd89351ac2716d54ea3049b745bf58d664a",
+    "harness_params": {
+      "COM_RC_IN_MODE": 4,
+      "NAV_DLL_ACT": 0,
+      "SYS_FAILURE_EN": 1,
+      "COM_DISARM_LAND": 2.0
+    },
+    "thresholds": {
+      "alt_m": 10.0,
+      "window_s": 30.0,
+      "settle_s": 5.0,
+      "horizontal_max_m": 1.5,
+      "vertical_max_m": 1.0,
+      "tilt_max_deg": 5.0,
+      "hover_fraction_rel_err_max": 0.15
+    },
+    "thresholds_status": "ADOPTED by Abel 2026-12-03 (proposed 2026-12-02 before the first run)"
+  },
+  "flight_events": [
+    {
+      "t_wall_s": 0.0,
+      "event": "home position received"
+    },
+    {
+      "t_wall_s": 0.0,
+      "event": "param COM_RC_IN_MODE = 4"
+    },
+    {
+      "t_wall_s": 0.0,
+      "event": "param NAV_DLL_ACT = 0"
+    },
+    {
+      "t_wall_s": 0.0,
+      "event": "param SYS_FAILURE_EN = 1"
+    },
+    {
+      "t_wall_s": 0.0,
+      "event": "param COM_DISARM_LAND = 2.0"
+    },
+    {
+      "t_wall_s": 2.02,
+      "event": "param MIS_TAKEOFF_ALT = 10.0"
+    },
+    {
+      "t_wall_s": 2.03,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 4.06,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 6.07,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 8.09,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 10.11,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 12.12,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 14.14,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 16.16,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 18.18,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 20.2,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 22.23,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 24.24,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 26.26,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 28.29,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 30.3,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 32.32,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 34.33,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 36.36,
+      "event": "cmd 400 -> 0"
+    },
+    {
+      "t_wall_s": 36.37,
+      "event": "cmd 22 -> 0"
+    },
+    {
+      "t_wall_s": 49.47,
+      "event": "takeoff finished, holding"
+    },
+    {
+      "t_wall_s": 86.48,
+      "event": "cmd 21 -> 0"
+    }
+  ],
+  "context": {},
+  "ulog": {
+    "file": "px4/log/2026-12-03/00_22_58.ulg",
+    "sha256": "d717e3dbd01d68fd2a9210de665da3b73de42814a71387cd37f7d061a9838ca2",
+    "bytes": 24992822
+  },
+  "metrics": {
+    "window_s": [
+      54.34,
+      84.34
+    ],
+    "samples": 1500,
+    "horizontal_max_m": 1.2981,
+    "vertical_max_m": 0.7702,
+    "mean_alt_m": 10.302,
+    "tilt_max_deg": 4.062,
+    "hover_thrust_fraction": 0.3038,
+    "estimate_horizontal_max_m": 0.7614,
+    "estimate_vertical_max_m": 0.2024
+  },
+  "checks": [
+    {
+      "name": "horizontal_excursion",
+      "measured": 1.2981,
+      "limit": 1.5,
+      "unit": "m",
+      "verdict": "PASS"
+    },
+    {
+      "name": "vertical_excursion",
+      "measured": 0.7702,
+      "limit": 1.0,
+      "unit": "m",
+      "verdict": "PASS"
+    },
+    {
+      "name": "tilt",
+      "measured": 4.062,
+      "limit": 5.0,
+      "unit": "deg",
+      "verdict": "PASS"
+    },
+    {
+      "name": "estimate_horizontal_excursion",
+      "measured": 0.7614,
+      "limit": null,
+      "unit": "m",
+      "verdict": "INFO",
+      "note": "PX4's own estimate; reported, not graded"
+    },
+    {
+      "name": "estimate_vertical_excursion",
+      "measured": 0.2024,
+      "limit": null,
+      "unit": "m",
+      "verdict": "INFO",
+      "note": "PX4's own estimate; reported, not graded"
+    },
+    {
+      "name": "hover_fraction_vs_estimate",
+      "measured": 0.0007,
+      "limit": 0.15,
+      "unit": "rel",
+      "verdict": "PASS",
+      "note": "measured 0.304, estimate 0.304"
+    }
+  ],
+  "verdict": "PASS"
+}
