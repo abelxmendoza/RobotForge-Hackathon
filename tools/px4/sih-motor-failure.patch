@@ -1,0 +1,76 @@
+diff --git a/src/modules/simulation/simulator_sih/sih.cpp b/src/modules/simulation/simulator_sih/sih.cpp
+index 1fa0765..b8067fd 100644
+--- a/src/modules/simulation/simulator_sih/sih.cpp
++++ b/src/modules/simulation/simulator_sih/sih.cpp
+@@ -278,10 +278,40 @@ void Sih::init_variables()
+ 	_u[0] = _u[1] = _u[2] = _u[3] = 0.0f;
+ }
+ 
++void Sih::check_failure_injection()
++{
++	// RobotForge patch: MAV_CMD_INJECT_FAILURE motor off/ok cuts or restores
++	// a motor's thrust in SIH, as SimulatorMavlink does for external sims.
++	vehicle_command_s cmd;
++
++	while (_vehicle_command_sub.update(&cmd)) {
++		if (cmd.command != vehicle_command_s::VEHICLE_CMD_INJECT_FAILURE) { continue; }
++
++		const int unit = static_cast<int>(cmd.param1 + 0.5f);
++		const int type = static_cast<int>(cmd.param2 + 0.5f);
++		const int instance = static_cast<int>(cmd.param3 + 0.5f);
++
++		if (unit != vehicle_command_s::FAILURE_UNIT_SYSTEM_MOTOR) { continue; }
++
++		const uint32_t mask = (instance == 0) ? 0xFFu : (instance >= 1 && instance <= NB_MOTORS ? (1u << (instance - 1)) : 0u);
++
++		if (type == vehicle_command_s::FAILURE_TYPE_OFF) {
++			_motor_failed_mask |= mask;
++			PX4_WARN("SIH: motor failure injected, mask 0x%x", (unsigned)_motor_failed_mask);
++
++		} else if (type == vehicle_command_s::FAILURE_TYPE_OK) {
++			_motor_failed_mask &= ~mask;
++			PX4_INFO("SIH: motor failure cleared, mask 0x%x", (unsigned)_motor_failed_mask);
++		}
++	}
++}
++
+ void Sih::read_motors(const float dt)
+ {
+ 	actuator_outputs_s actuators_out;
+ 
++	check_failure_injection();
++
+ 	if (_actuator_out_sub.update(&actuators_out)) {
+ 		_last_actuator_output_time = actuators_out.timestamp;
+ 
+@@ -290,7 +320,7 @@ void Sih::read_motors(const float dt)
+ 				_u[i] = actuators_out.output[i];
+ 
+ 			} else {
+-				float u_sp = actuators_out.output[i];
++				float u_sp = (_motor_failed_mask & (1u << i)) ? 0.0f : actuators_out.output[i];
+ 				_u[i] = _u[i] + dt / _T_TAU * (u_sp - _u[i]); // first order transfer function with time constant tau
+ 			}
+ 		}
+diff --git a/src/modules/simulation/simulator_sih/sih.hpp b/src/modules/simulation/simulator_sih/sih.hpp
+index a422797..149bf74 100644
+--- a/src/modules/simulation/simulator_sih/sih.hpp
++++ b/src/modules/simulation/simulator_sih/sih.hpp
+@@ -72,6 +72,7 @@
+ #include <uORB/topics/parameter_update.h>
+ #include <uORB/topics/airspeed.h>
+ #include <uORB/topics/actuator_outputs.h>
++#include <uORB/topics/vehicle_command.h>
+ #include <uORB/topics/distance_sensor.h>
+ #include <uORB/topics/vehicle_angular_velocity.h>
+ #include <uORB/topics/vehicle_attitude.h>
+@@ -130,6 +131,9 @@ private:
+ 
+ 	uORB::SubscriptionInterval _parameter_update_sub{ORB_ID(parameter_update), 1_s};
+ 	uORB::Subscription _actuator_out_sub{ORB_ID(actuator_outputs)};
++	uORB::Subscription _vehicle_command_sub{ORB_ID(vehicle_command)};
++	uint32_t _motor_failed_mask{0}; // RobotForge: motors cut by MAV_CMD_INJECT_FAILURE
++	void check_failure_injection();
+ 
+ 	// hard constants
+ 	static constexpr uint16_t NB_MOTORS = 6;

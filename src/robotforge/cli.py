@@ -228,6 +228,58 @@ def _model_cmd(args) -> int:
         return 0
     return 0 if rep["verdict"] == "PASS" else 1
 
+QUAD_GATES = ("takeoff", "hover", "mission", "motor_out", "low_battery_rtl")
+
+
+def _quad_cmd(args) -> int:
+    from .quad import QuadError, format_estimate, load_params, write_design
+    try:
+        params = load_params(args.params)
+    except (QuadError, OSError, json.JSONDecodeError) as e:
+        print(f"quad: {e}", file=sys.stderr)
+        return 2
+    if args.quad_cmd == "design":
+        from .quad import estimate
+        est = write_design(params, Path(args.out)) if args.out \
+            else estimate(params)
+        print(format_estimate(params, est))
+        if args.out:
+            for f in est["files"]:
+                print(f"  wrote {Path(args.out) / f}")
+        return 1 if any(f["level"] == "ERROR" for f in est["findings"]) \
+            else 0
+    if args.quad_cmd == "gate":
+        from .quad_gate import Px4, run_gate
+        gates = args.gate or list(QUAD_GATES)
+        px4 = Px4(Path(args.px4_build))
+        if not px4.binary.exists():
+            print(f"quad gate: no PX4 binary at {px4.binary} (build PX4 "
+                  "with `make px4_sitl_default` first)", file=sys.stderr)
+            return 2
+        failed = 0
+        for g in gates:
+            rec = run_gate(g, params, px4, Path(args.runs), args.speed)
+            print(f"{g:<16} {rec['verdict']:<6} {rec['run_id']}")
+            for c in rec["checks"]:
+                print(f"    {c['verdict']:<5} {c['name']}: {c['measured']} "
+                      f"(limit {c['limit']} {c['unit']})")
+            failed += rec["verdict"] != "PASS"
+        return 1 if failed else 0
+    if args.quad_cmd == "card":
+        from .quad_card import build_card, format_card, load_runs
+        card = build_card(params, load_runs([Path(r) for r in args.runs]))
+        print(format_card(card))
+        if args.out:
+            Path(args.out).write_text(json.dumps(card, indent=2) + "\n")
+            print(f"card written to {args.out}")
+        if args.html:
+            from .quad_card import render_html
+            Path(args.html).write_text(render_html(card, params))
+            print(f"card page written to {args.html}")
+        return 0 if card["verified_in_simulation"] else 1
+    return 2
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="robotforge")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -478,7 +530,34 @@ def main(argv: list[str] | None = None) -> int:
     mg.add_argument("--cache")
     mg.add_argument("--out", help="write the JSON report here")
 
+    qd = sub.add_parser("quad", help="parametric quadcopter: design "
+                        "estimates + PX4/Gazebo files, PX4 SITL gate suite, "
+                        "design card (Air Vehicles Plan, phase 1)")
+    qsub = qd.add_subparsers(dest="quad_cmd", required=True)
+    qde = qsub.add_parser("design", help="params JSON -> estimates, PX4 "
+                          "airframes (SIH + Gazebo) and a Gazebo model")
+    qde.add_argument("params")
+    qde.add_argument("--out", help="write the files to this folder")
+    qga = qsub.add_parser("gate", help="fly the gate suite in PX4 SITL (SIH) "
+                          "and judge each flight from its ULog")
+    qga.add_argument("params")
+    qga.add_argument("--px4-build", required=True,
+                     help="PX4-Autopilot/build/px4_sitl_default")
+    qga.add_argument("--runs", required=True, help="folder for run records")
+    qga.add_argument("--gate", action="append", choices=list(QUAD_GATES),
+                     help="run only these gates (repeatable)")
+    qga.add_argument("--speed", type=float, default=1.0,
+                     help="PX4_SIM_SPEED_FACTOR (default 1, real time)")
+    qca = qsub.add_parser("card", help="build the design card from run "
+                          "records; every number MEASURED or flagged")
+    qca.add_argument("params")
+    qca.add_argument("runs", nargs="+", help="run folders or run.json files")
+    qca.add_argument("--out", help="write the card JSON here")
+    qca.add_argument("--html", help="write the card as an HTML page here")
+
     args = p.parse_args(argv)
+    if args.cmd == "quad":
+        return _quad_cmd(args)
     if args.cmd in ("fetch-models", "model-check", "mujoco-gate"):
         return _model_cmd(args)
     if args.cmd == "mcp":

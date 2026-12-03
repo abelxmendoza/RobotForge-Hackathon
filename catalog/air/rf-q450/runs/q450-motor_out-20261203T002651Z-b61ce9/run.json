@@ -1,0 +1,201 @@
+{
+  "run_id": "q450-motor_out-20261203T002651Z-b61ce9",
+  "gate": "motor_out",
+  "design": "RF-Q450 survey quad",
+  "params_sha256": "b61ce9bb23412364b708ceb71fb9659e67764d27ffdce6eb9ddc48372d34e82f",
+  "started_utc": "2026-12-03T00:26:51+00:00",
+  "provenance": {
+    "simulator": "PX4 SITL with SIH (built-in rigid-body simulator)",
+    "px4_version": "v1.15.4",
+    "px4_patch": {
+      "diff_sha256": "ce23eb860650ca028118a26b9055d997fcd01d78bbb414ad8e259fc9fa0db788",
+      "files": [
+        "src/modules/simulation/simulator_sih/sih.cpp",
+        "src/modules/simulation/simulator_sih/sih.hpp"
+      ]
+    },
+    "sim_speed_factor": 1.0,
+    "airframe_file": "22100_rf_q450_sih",
+    "airframe_sha256": "341f00ad0d55df4c7beb37c362cd2cd89351ac2716d54ea3049b745bf58d664a",
+    "harness_params": {
+      "COM_RC_IN_MODE": 4,
+      "NAV_DLL_ACT": 0,
+      "SYS_FAILURE_EN": 1,
+      "COM_DISARM_LAND": 2.0
+    },
+    "thresholds": {
+      "alt_m": 30.0,
+      "detect_max_s": 3.0,
+      "impact_radius_max_m": 30.0
+    },
+    "thresholds_status": "ADOPTED by Abel 2026-12-03 (proposed 2026-12-02 before the first run)"
+  },
+  "flight_events": [
+    {
+      "t_wall_s": 0.0,
+      "event": "home position received"
+    },
+    {
+      "t_wall_s": 0.0,
+      "event": "param COM_RC_IN_MODE = 4"
+    },
+    {
+      "t_wall_s": 0.0,
+      "event": "param NAV_DLL_ACT = 0"
+    },
+    {
+      "t_wall_s": 0.0,
+      "event": "param SYS_FAILURE_EN = 1"
+    },
+    {
+      "t_wall_s": 0.0,
+      "event": "param COM_DISARM_LAND = 2.0"
+    },
+    {
+      "t_wall_s": 2.02,
+      "event": "param MIS_TAKEOFF_ALT = 30.0"
+    },
+    {
+      "t_wall_s": 2.03,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 4.05,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 6.06,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 8.08,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 10.11,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 12.14,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 14.17,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 16.18,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 18.2,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 20.23,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 22.24,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 24.26,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 26.28,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 28.29,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 30.32,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 32.34,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 34.35,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 36.36,
+      "event": "cmd 400 -> 0"
+    },
+    {
+      "t_wall_s": 36.38,
+      "event": "cmd 22 -> 0"
+    },
+    {
+      "t_wall_s": 59.58,
+      "event": "takeoff finished, holding"
+    },
+    {
+      "t_wall_s": 64.58,
+      "event": "injecting motor 1 failure"
+    },
+    {
+      "t_wall_s": 64.6,
+      "event": "cmd 420 -> 0"
+    },
+    {
+      "t_wall_s": 89.61,
+      "event": "cmd 400 -> 0"
+    }
+  ],
+  "context": {},
+  "ulog": {
+    "file": "px4/log/2026-12-03/00_26_52.ulg",
+    "sha256": "717c5f44cd5e34fa03c598d76c748d2ec9e897ae5c786e3c6c0fb1601b1a1273",
+    "bytes": 21405966
+  },
+  "metrics": {
+    "t_cut_s": 64.908,
+    "detect_s": 0.648,
+    "detect_source": "failure_detector_status: fd_roll",
+    "cut_alt_m": 30.74,
+    "impact_radius_m": 1.34,
+    "impact_speed_m_s": 7.55,
+    "time_to_ground_s": 4.92,
+    "max_horizontal_m": 1.496,
+    "nav_states_after_cut": []
+  },
+  "checks": [
+    {
+      "name": "failure_flagged",
+      "measured": 0.648,
+      "limit": 3.0,
+      "unit": "s",
+      "verdict": "PASS",
+      "note": "failure_detector_status: fd_roll"
+    },
+    {
+      "name": "impact_radius",
+      "measured": 1.34,
+      "limit": 30.0,
+      "unit": "m",
+      "verdict": "PASS"
+    },
+    {
+      "name": "impact_speed",
+      "measured": 7.55,
+      "limit": null,
+      "unit": "m/s",
+      "verdict": "INFO",
+      "note": "reported, not graded: a quad on three motors falls"
+    },
+    {
+      "name": "time_to_ground",
+      "measured": 4.92,
+      "limit": null,
+      "unit": "s",
+      "verdict": "INFO"
+    }
+  ],
+  "verdict": "PASS"
+}

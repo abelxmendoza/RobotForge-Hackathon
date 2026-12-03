@@ -1,0 +1,216 @@
+{
+  "run_id": "q450-low_battery_rtl-20261203T002826Z-b61ce9",
+  "gate": "low_battery_rtl",
+  "design": "RF-Q450 survey quad",
+  "params_sha256": "b61ce9bb23412364b708ceb71fb9659e67764d27ffdce6eb9ddc48372d34e82f",
+  "started_utc": "2026-12-03T00:28:26+00:00",
+  "provenance": {
+    "simulator": "PX4 SITL with SIH (built-in rigid-body simulator)",
+    "px4_version": "v1.15.4",
+    "px4_patch": {
+      "diff_sha256": "ce23eb860650ca028118a26b9055d997fcd01d78bbb414ad8e259fc9fa0db788",
+      "files": [
+        "src/modules/simulation/simulator_sih/sih.cpp",
+        "src/modules/simulation/simulator_sih/sih.hpp"
+      ]
+    },
+    "sim_speed_factor": 1.0,
+    "airframe_file": "22100_rf_q450_sih",
+    "airframe_sha256": "341f00ad0d55df4c7beb37c362cd2cd89351ac2716d54ea3049b745bf58d664a",
+    "harness_params": {
+      "COM_RC_IN_MODE": 4,
+      "NAV_DLL_ACT": 0,
+      "SYS_FAILURE_EN": 1,
+      "COM_DISARM_LAND": 2.0
+    },
+    "thresholds": {
+      "alt_m": 20.0,
+      "offset_m": 60.0,
+      "drain_s": 90.0,
+      "floor_pct": 0.0,
+      "emergency_thr": 0.01,
+      "rtl_delay_max_s": 6.0,
+      "landing_from_home_max_m": 2.0,
+      "time_limit_s": 300.0
+    },
+    "thresholds_status": "ADOPTED by Abel 2026-12-03 (proposed 2026-12-02 before the first run)"
+  },
+  "flight_events": [
+    {
+      "t_wall_s": 0.0,
+      "event": "home position received"
+    },
+    {
+      "t_wall_s": 0.0,
+      "event": "param COM_RC_IN_MODE = 4"
+    },
+    {
+      "t_wall_s": 0.0,
+      "event": "param NAV_DLL_ACT = 0"
+    },
+    {
+      "t_wall_s": 0.0,
+      "event": "param SYS_FAILURE_EN = 1"
+    },
+    {
+      "t_wall_s": 0.0,
+      "event": "param COM_DISARM_LAND = 2.0"
+    },
+    {
+      "t_wall_s": 2.0,
+      "event": "param SIM_BAT_DRAIN = 90.0"
+    },
+    {
+      "t_wall_s": 2.0,
+      "event": "param SIM_BAT_MIN_PCT = 0.0"
+    },
+    {
+      "t_wall_s": 2.0,
+      "event": "param BAT_EMERGEN_THR = 0.01"
+    },
+    {
+      "t_wall_s": 2.0,
+      "event": "param MIS_TAKEOFF_ALT = 20.0"
+    },
+    {
+      "t_wall_s": 2.02,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 4.03,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 6.04,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 8.07,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 10.09,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 12.1,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 14.13,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 16.15,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 18.17,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 20.18,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 22.21,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 24.22,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 26.25,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 28.28,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 30.28,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 32.31,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 34.32,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 36.34,
+      "event": "cmd 400 -> 0"
+    },
+    {
+      "t_wall_s": 36.35,
+      "event": "cmd 22 -> 0"
+    },
+    {
+      "t_wall_s": 54.64,
+      "event": "takeoff finished, holding"
+    },
+    {
+      "t_wall_s": 54.65,
+      "event": "cmd 192 -> 0"
+    },
+    {
+      "t_wall_s": 54.65,
+      "event": "repositioning away from home; waiting for low battery"
+    },
+    {
+      "t_wall_s": 190.34,
+      "event": "flight ended (disarmed)"
+    }
+  ],
+  "context": {},
+  "ulog": {
+    "file": "px4/log/2026-12-03/00_28_27.ulg",
+    "sha256": "ee8598b5d4802d48e82cbacf7ee0b2342a030e1d415dff61adbab53d8279ad03",
+    "bytes": 44668130
+  },
+  "metrics": {
+    "critical_threshold_pct": 7.0,
+    "low_threshold_pct": 15.0,
+    "t_critical_s": 128.79,
+    "t_rtl_s": 133.53,
+    "battery_at_rtl_pct": 6.8,
+    "rtl_delay_s": 4.74,
+    "landing_from_home_m": 0.204,
+    "landed_disarmed_s": 151.14,
+    "max_distance_from_home_m": 61.26
+  },
+  "checks": [
+    {
+      "name": "rtl_not_premature",
+      "measured": 6.8,
+      "limit": 15.0,
+      "unit": "%",
+      "verdict": "PASS"
+    },
+    {
+      "name": "rtl_delay_after_critical",
+      "measured": 4.74,
+      "limit": 6.0,
+      "unit": "s",
+      "verdict": "PASS"
+    },
+    {
+      "name": "landing_from_home",
+      "measured": 0.204,
+      "limit": 2.0,
+      "unit": "m",
+      "verdict": "PASS"
+    },
+    {
+      "name": "landed_and_disarmed",
+      "measured": 151.14,
+      "limit": 300.0,
+      "unit": "s",
+      "verdict": "PASS"
+    }
+  ],
+  "verdict": "PASS"
+}

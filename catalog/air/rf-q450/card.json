@@ -1,0 +1,465 @@
+{
+  "card": "quadcopter_design_card",
+  "design": "RF-Q450 survey quad",
+  "params_sha256": "b61ce9bb23412364b708ceb71fb9659e67764d27ffdce6eb9ddc48372d34e82f",
+  "label": "Verified in simulation",
+  "verified_in_simulation": true,
+  "simulator": "PX4 SITL with SIH (built-in rigid-body simulator)",
+  "px4_version": "v1.15.4",
+  "px4_patch": {
+    "diff_sha256": "ce23eb860650ca028118a26b9055d997fcd01d78bbb414ad8e259fc9fa0db788",
+    "files": [
+      "src/modules/simulation/simulator_sih/sih.cpp",
+      "src/modules/simulation/simulator_sih/sih.hpp"
+    ]
+  },
+  "thresholds_status": "ADOPTED by Abel 2026-12-03 (proposed 2026-12-02 before the first run)",
+  "gates": [
+    {
+      "gate": "takeoff",
+      "verdict": "PASS",
+      "run_id": "q450-takeoff-20261203T002130Z-b61ce9",
+      "ulog_sha256": "873c7675ed871dd3798b0be6b647744d106214c246751945809d8a0088db4e21",
+      "checks": [
+        {
+          "name": "final_alt_error",
+          "measured": -0.23,
+          "limit": 0.5,
+          "unit": "m",
+          "verdict": "PASS"
+        },
+        {
+          "name": "time_to_95pct",
+          "measured": 12.48,
+          "limit": 15.0,
+          "unit": "s",
+          "verdict": "PASS"
+        },
+        {
+          "name": "overshoot",
+          "measured": 0.0,
+          "limit": 1.0,
+          "unit": "m",
+          "verdict": "PASS"
+        },
+        {
+          "name": "tilt_during_climb",
+          "measured": 2.92,
+          "limit": 10.0,
+          "unit": "deg",
+          "verdict": "PASS",
+          "note": "from liftoff (altitude above 0.1 m)"
+        },
+        {
+          "name": "tilt_on_ground",
+          "measured": 13.96,
+          "limit": null,
+          "unit": "deg",
+          "verdict": "INFO",
+          "note": "spool-up before liftoff, not graded"
+        }
+      ]
+    },
+    {
+      "gate": "hover",
+      "verdict": "PASS",
+      "run_id": "q450-hover-20261203T002257Z-b61ce9",
+      "ulog_sha256": "d717e3dbd01d68fd2a9210de665da3b73de42814a71387cd37f7d061a9838ca2",
+      "checks": [
+        {
+          "name": "horizontal_excursion",
+          "measured": 1.2981,
+          "limit": 1.5,
+          "unit": "m",
+          "verdict": "PASS"
+        },
+        {
+          "name": "vertical_excursion",
+          "measured": 0.7702,
+          "limit": 1.0,
+          "unit": "m",
+          "verdict": "PASS"
+        },
+        {
+          "name": "tilt",
+          "measured": 4.062,
+          "limit": 5.0,
+          "unit": "deg",
+          "verdict": "PASS"
+        },
+        {
+          "name": "estimate_horizontal_excursion",
+          "measured": 0.7614,
+          "limit": null,
+          "unit": "m",
+          "verdict": "INFO",
+          "note": "PX4's own estimate; reported, not graded"
+        },
+        {
+          "name": "estimate_vertical_excursion",
+          "measured": 0.2024,
+          "limit": null,
+          "unit": "m",
+          "verdict": "INFO",
+          "note": "PX4's own estimate; reported, not graded"
+        },
+        {
+          "name": "hover_fraction_vs_estimate",
+          "measured": 0.0007,
+          "limit": 0.15,
+          "unit": "rel",
+          "verdict": "PASS",
+          "note": "measured 0.304, estimate 0.304"
+        }
+      ]
+    },
+    {
+      "gate": "mission",
+      "verdict": "PASS",
+      "run_id": "q450-mission-20261203T002445Z-b61ce9",
+      "ulog_sha256": "e62651c58b902fd8b2c29bd6916da636c81279a1886fbd1f3d4030b4fc511eaa",
+      "checks": [
+        {
+          "name": "waypoints_reached",
+          "measured": 4,
+          "limit": 4,
+          "unit": "count",
+          "verdict": "PASS"
+        },
+        {
+          "name": "cross_track_max",
+          "measured": 1.32,
+          "limit": 2.0,
+          "unit": "m",
+          "verdict": "PASS"
+        },
+        {
+          "name": "landed_and_disarmed",
+          "measured": 84.92,
+          "limit": 240.0,
+          "unit": "s",
+          "verdict": "PASS"
+        },
+        {
+          "name": "landing_from_home",
+          "measured": 0.311,
+          "limit": 1.5,
+          "unit": "m",
+          "verdict": "PASS"
+        }
+      ]
+    },
+    {
+      "gate": "motor_out",
+      "verdict": "PASS",
+      "run_id": "q450-motor_out-20261203T002651Z-b61ce9",
+      "ulog_sha256": "717c5f44cd5e34fa03c598d76c748d2ec9e897ae5c786e3c6c0fb1601b1a1273",
+      "checks": [
+        {
+          "name": "failure_flagged",
+          "measured": 0.648,
+          "limit": 3.0,
+          "unit": "s",
+          "verdict": "PASS",
+          "note": "failure_detector_status: fd_roll"
+        },
+        {
+          "name": "impact_radius",
+          "measured": 1.34,
+          "limit": 30.0,
+          "unit": "m",
+          "verdict": "PASS"
+        },
+        {
+          "name": "impact_speed",
+          "measured": 7.55,
+          "limit": null,
+          "unit": "m/s",
+          "verdict": "INFO",
+          "note": "reported, not graded: a quad on three motors falls"
+        },
+        {
+          "name": "time_to_ground",
+          "measured": 4.92,
+          "limit": null,
+          "unit": "s",
+          "verdict": "INFO"
+        }
+      ]
+    },
+    {
+      "gate": "low_battery_rtl",
+      "verdict": "PASS",
+      "run_id": "q450-low_battery_rtl-20261203T002826Z-b61ce9",
+      "ulog_sha256": "ee8598b5d4802d48e82cbacf7ee0b2342a030e1d415dff61adbab53d8279ad03",
+      "checks": [
+        {
+          "name": "rtl_not_premature",
+          "measured": 6.8,
+          "limit": 15.0,
+          "unit": "%",
+          "verdict": "PASS"
+        },
+        {
+          "name": "rtl_delay_after_critical",
+          "measured": 4.74,
+          "limit": 6.0,
+          "unit": "s",
+          "verdict": "PASS"
+        },
+        {
+          "name": "landing_from_home",
+          "measured": 0.204,
+          "limit": 2.0,
+          "unit": "m",
+          "verdict": "PASS"
+        },
+        {
+          "name": "landed_and_disarmed",
+          "measured": 151.14,
+          "limit": 300.0,
+          "unit": "s",
+          "verdict": "PASS"
+        }
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "name": "All-up mass",
+      "value": 1.242,
+      "unit": "kg",
+      "status": "INPUT",
+      "note": "sum of the part masses in the params"
+    },
+    {
+      "name": "Thrust-to-weight (design estimate)",
+      "value": 3.29,
+      "unit": "",
+      "status": "UNTRACED",
+      "reason": "momentum-theory estimate; SIH takes max thrust as an input (SIH_T_MAX), so no run measures it"
+    },
+    {
+      "name": "Hover thrust fraction",
+      "value": 0.3038,
+      "unit": "of max",
+      "status": "MEASURED",
+      "trace": {
+        "run_id": "q450-hover-20261203T002257Z-b61ce9",
+        "gate": "hover",
+        "metric": "metrics.hover_thrust_fraction",
+        "ulog_sha256": "d717e3dbd01d68fd2a9210de665da3b73de42814a71387cd37f7d061a9838ca2"
+      },
+      "note": "design estimate 0.304"
+    },
+    {
+      "name": "Thrust-to-weight implied by hover",
+      "value": 3.29,
+      "unit": "",
+      "status": "MEASURED",
+      "trace": {
+        "run_id": "q450-hover-20261203T002257Z-b61ce9",
+        "gate": "hover",
+        "metric": "metrics.hover_thrust_fraction",
+        "ulog_sha256": "d717e3dbd01d68fd2a9210de665da3b73de42814a71387cd37f7d061a9838ca2"
+      },
+      "note": "1 / measured hover fraction. Confirms the airframe flies at the predicted fraction; it does not test the motor and prop thrust estimate, which SIH takes as given."
+    },
+    {
+      "name": "Hover power (design estimate)",
+      "value": 134.0,
+      "unit": "W",
+      "status": "UNTRACED",
+      "reason": "SIH has no power model and its battery drains on a timer, so no run measures power or endurance"
+    },
+    {
+      "name": "Hover current (design estimate)",
+      "value": 9.06,
+      "unit": "A",
+      "status": "UNTRACED",
+      "reason": "SIH has no power model and its battery drains on a timer, so no run measures power or endurance"
+    },
+    {
+      "name": "Endurance (hover) (design estimate)",
+      "value": 26.5,
+      "unit": "min",
+      "status": "UNTRACED",
+      "reason": "SIH has no power model and its battery drains on a timer, so no run measures power or endurance"
+    },
+    {
+      "name": "Climb to 95 % of 10 m",
+      "value": 12.48,
+      "unit": "s",
+      "status": "MEASURED",
+      "trace": {
+        "run_id": "q450-takeoff-20261203T002130Z-b61ce9",
+        "gate": "takeoff",
+        "metric": "metrics.time_to_95pct_s",
+        "ulog_sha256": "873c7675ed871dd3798b0be6b647744d106214c246751945809d8a0088db4e21"
+      }
+    },
+    {
+      "name": "Takeoff overshoot",
+      "value": 0.0,
+      "unit": "m",
+      "status": "MEASURED",
+      "trace": {
+        "run_id": "q450-takeoff-20261203T002130Z-b61ce9",
+        "gate": "takeoff",
+        "metric": "metrics.overshoot_m",
+        "ulog_sha256": "873c7675ed871dd3798b0be6b647744d106214c246751945809d8a0088db4e21"
+      }
+    },
+    {
+      "name": "Hover hold, horizontal (truth)",
+      "value": 1.2981,
+      "unit": "m",
+      "status": "MEASURED",
+      "trace": {
+        "run_id": "q450-hover-20261203T002257Z-b61ce9",
+        "gate": "hover",
+        "metric": "metrics.horizontal_max_m",
+        "ulog_sha256": "d717e3dbd01d68fd2a9210de665da3b73de42814a71387cd37f7d061a9838ca2"
+      }
+    },
+    {
+      "name": "Hover hold, vertical (truth)",
+      "value": 0.7702,
+      "unit": "m",
+      "status": "MEASURED",
+      "trace": {
+        "run_id": "q450-hover-20261203T002257Z-b61ce9",
+        "gate": "hover",
+        "metric": "metrics.vertical_max_m",
+        "ulog_sha256": "d717e3dbd01d68fd2a9210de665da3b73de42814a71387cd37f7d061a9838ca2"
+      }
+    },
+    {
+      "name": "Hover hold, horizontal (PX4 estimate)",
+      "value": 0.7614,
+      "unit": "m",
+      "status": "MEASURED",
+      "trace": {
+        "run_id": "q450-hover-20261203T002257Z-b61ce9",
+        "gate": "hover",
+        "metric": "metrics.estimate_horizontal_max_m",
+        "ulog_sha256": "d717e3dbd01d68fd2a9210de665da3b73de42814a71387cd37f7d061a9838ca2"
+      }
+    },
+    {
+      "name": "Hover max tilt",
+      "value": 4.062,
+      "unit": "deg",
+      "status": "MEASURED",
+      "trace": {
+        "run_id": "q450-hover-20261203T002257Z-b61ce9",
+        "gate": "hover",
+        "metric": "metrics.tilt_max_deg",
+        "ulog_sha256": "d717e3dbd01d68fd2a9210de665da3b73de42814a71387cd37f7d061a9838ca2"
+      }
+    },
+    {
+      "name": "Mission cross-track max",
+      "value": 1.32,
+      "unit": "m",
+      "status": "MEASURED",
+      "trace": {
+        "run_id": "q450-mission-20261203T002445Z-b61ce9",
+        "gate": "mission",
+        "metric": "metrics.cross_track_max_m",
+        "ulog_sha256": "e62651c58b902fd8b2c29bd6916da636c81279a1886fbd1f3d4030b4fc511eaa"
+      }
+    },
+    {
+      "name": "Mission time to disarm",
+      "value": 84.92,
+      "unit": "s",
+      "status": "MEASURED",
+      "trace": {
+        "run_id": "q450-mission-20261203T002445Z-b61ce9",
+        "gate": "mission",
+        "metric": "metrics.landed_disarmed_s",
+        "ulog_sha256": "e62651c58b902fd8b2c29bd6916da636c81279a1886fbd1f3d4030b4fc511eaa"
+      }
+    },
+    {
+      "name": "Mission landing from home",
+      "value": 0.311,
+      "unit": "m",
+      "status": "MEASURED",
+      "trace": {
+        "run_id": "q450-mission-20261203T002445Z-b61ce9",
+        "gate": "mission",
+        "metric": "metrics.landing_from_home_m",
+        "ulog_sha256": "e62651c58b902fd8b2c29bd6916da636c81279a1886fbd1f3d4030b4fc511eaa"
+      }
+    },
+    {
+      "name": "Motor-out: failure flagged after",
+      "value": 0.648,
+      "unit": "s",
+      "status": "MEASURED",
+      "trace": {
+        "run_id": "q450-motor_out-20261203T002651Z-b61ce9",
+        "gate": "motor_out",
+        "metric": "metrics.detect_s",
+        "ulog_sha256": "717c5f44cd5e34fa03c598d76c748d2ec9e897ae5c786e3c6c0fb1601b1a1273"
+      }
+    },
+    {
+      "name": "Motor-out: impact from failure point",
+      "value": 1.34,
+      "unit": "m",
+      "status": "MEASURED",
+      "trace": {
+        "run_id": "q450-motor_out-20261203T002651Z-b61ce9",
+        "gate": "motor_out",
+        "metric": "metrics.impact_radius_m",
+        "ulog_sha256": "717c5f44cd5e34fa03c598d76c748d2ec9e897ae5c786e3c6c0fb1601b1a1273"
+      }
+    },
+    {
+      "name": "Motor-out: impact speed",
+      "value": 7.55,
+      "unit": "m/s",
+      "status": "MEASURED",
+      "trace": {
+        "run_id": "q450-motor_out-20261203T002651Z-b61ce9",
+        "gate": "motor_out",
+        "metric": "metrics.impact_speed_m_s",
+        "ulog_sha256": "717c5f44cd5e34fa03c598d76c748d2ec9e897ae5c786e3c6c0fb1601b1a1273"
+      }
+    },
+    {
+      "name": "Low battery: RTL after critical",
+      "value": 4.74,
+      "unit": "s",
+      "status": "MEASURED",
+      "trace": {
+        "run_id": "q450-low_battery_rtl-20261203T002826Z-b61ce9",
+        "gate": "low_battery_rtl",
+        "metric": "metrics.rtl_delay_s",
+        "ulog_sha256": "ee8598b5d4802d48e82cbacf7ee0b2342a030e1d415dff61adbab53d8279ad03"
+      }
+    },
+    {
+      "name": "Low battery: landing from home",
+      "value": 0.204,
+      "unit": "m",
+      "status": "MEASURED",
+      "trace": {
+        "run_id": "q450-low_battery_rtl-20261203T002826Z-b61ce9",
+        "gate": "low_battery_rtl",
+        "metric": "metrics.landing_from_home_m",
+        "ulog_sha256": "ee8598b5d4802d48e82cbacf7ee0b2342a030e1d415dff61adbab53d8279ad03"
+      }
+    }
+  ],
+  "design_findings": [],
+  "ignored_runs_params_changed": [],
+  "scope": [
+    "Simulation only. No real flight hours exist and none are claimed.",
+    "Flown in PX4 SITL with SIH: rigid body, first-order motors, linear thrust, drag, ground contact, PX4's simulated sensor noise. Not modelled: prop aerodynamics, battery sag, wind.",
+    "The generated Gazebo model was not flown in these runs."
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "kind": "design_estimate",
+  "note": "First-order design estimates, not measurements.",
+  "params_sha256": "b61ce9bb23412364b708ceb71fb9659e67764d27ffdce6eb9ddc48372d34e82f",
+  "all_up_mass_kg": 1.242,
+  "weight_n": 12.18,
+  "nominal_voltage_v": 14.8,
+  "max_thrust_per_motor_n": 10.019,
+  "max_thrust_limited_by": "power",
+  "thrust_rpm_limited_n": 16.247,
+  "thrust_power_limited_n": 10.019,
+  "thrust_to_weight": 3.29,
+  "hover_thrust_fraction": 0.304,
+  "hover_power_w": 134.0,
+  "hover_current_a": 9.06,
+  "usable_energy_wh": 59.2,
+  "endurance_min": 26.5,
+  "rotor_torque_to_thrust_m": 0.01663,
+  "omega_max_rad_s": 839.7,
+  "motor_constant": 1.420705e-05,
+  "arm_m": 0.225,
+  "motor_offset_xy_m": 0.1591,
+  "inertia_kg_m2": {
+    "ixx": 0.009350417,
+    "iyy": 0.009350417,
+    "izz": 0.01790867
+  },
+  "findings": []
+}

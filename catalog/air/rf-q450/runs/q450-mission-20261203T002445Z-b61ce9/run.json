@@ -1,0 +1,236 @@
+{
+  "run_id": "q450-mission-20261203T002445Z-b61ce9",
+  "gate": "mission",
+  "design": "RF-Q450 survey quad",
+  "params_sha256": "b61ce9bb23412364b708ceb71fb9659e67764d27ffdce6eb9ddc48372d34e82f",
+  "started_utc": "2026-12-03T00:24:45+00:00",
+  "provenance": {
+    "simulator": "PX4 SITL with SIH (built-in rigid-body simulator)",
+    "px4_version": "v1.15.4",
+    "px4_patch": {
+      "diff_sha256": "ce23eb860650ca028118a26b9055d997fcd01d78bbb414ad8e259fc9fa0db788",
+      "files": [
+        "src/modules/simulation/simulator_sih/sih.cpp",
+        "src/modules/simulation/simulator_sih/sih.hpp"
+      ]
+    },
+    "sim_speed_factor": 1.0,
+    "airframe_file": "22100_rf_q450_sih",
+    "airframe_sha256": "341f00ad0d55df4c7beb37c362cd2cd89351ac2716d54ea3049b745bf58d664a",
+    "harness_params": {
+      "COM_RC_IN_MODE": 4,
+      "NAV_DLL_ACT": 0,
+      "SYS_FAILURE_EN": 1,
+      "COM_DISARM_LAND": 2.0
+    },
+    "thresholds": {
+      "alt_m": 15.0,
+      "side_m": 40.0,
+      "cross_track_max_m": 2.0,
+      "time_limit_s": 240.0,
+      "landing_from_home_max_m": 1.5
+    },
+    "thresholds_status": "ADOPTED by Abel 2026-12-03 (proposed 2026-12-02 before the first run)"
+  },
+  "flight_events": [
+    {
+      "t_wall_s": 0.0,
+      "event": "home position received"
+    },
+    {
+      "t_wall_s": 0.0,
+      "event": "param COM_RC_IN_MODE = 4"
+    },
+    {
+      "t_wall_s": 0.0,
+      "event": "param NAV_DLL_ACT = 0"
+    },
+    {
+      "t_wall_s": 0.0,
+      "event": "param SYS_FAILURE_EN = 1"
+    },
+    {
+      "t_wall_s": 0.0,
+      "event": "param COM_DISARM_LAND = 2.0"
+    },
+    {
+      "t_wall_s": 2.02,
+      "event": "mission uploaded (6 items)"
+    },
+    {
+      "t_wall_s": 2.03,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 4.05,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 6.07,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 8.09,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 10.11,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 12.12,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 14.15,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 16.18,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 18.19,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 20.21,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 22.24,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 24.25,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 26.27,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 28.29,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 30.31,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 32.32,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 34.35,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 36.37,
+      "event": "cmd 400 -> 0"
+    },
+    {
+      "t_wall_s": 36.38,
+      "event": "cmd 300 -> 0"
+    },
+    {
+      "t_wall_s": 122.27,
+      "event": "mission flight ended (disarmed)"
+    }
+  ],
+  "context": {
+    "mission_items": [
+      {
+        "seq": 0,
+        "command": 22,
+        "north_m": 0.0,
+        "east_m": 0.0,
+        "alt_m": 15.0
+      },
+      {
+        "seq": 1,
+        "command": 16,
+        "north_m": 40.0,
+        "east_m": 0.0,
+        "alt_m": 15.0
+      },
+      {
+        "seq": 2,
+        "command": 16,
+        "north_m": 40.0,
+        "east_m": 40.0,
+        "alt_m": 15.0
+      },
+      {
+        "seq": 3,
+        "command": 16,
+        "north_m": 0.0,
+        "east_m": 40.0,
+        "alt_m": 15.0
+      },
+      {
+        "seq": 4,
+        "command": 16,
+        "north_m": 0.0,
+        "east_m": 0.0,
+        "alt_m": 15.0
+      },
+      {
+        "seq": 5,
+        "command": 20,
+        "north_m": 0.0,
+        "east_m": 0.0,
+        "alt_m": 0.0
+      }
+    ]
+  },
+  "ulog": {
+    "file": "px4/log/2026-12-03/00_24_46.ulg",
+    "sha256": "e62651c58b902fd8b2c29bd6916da636c81279a1886fbd1f3d4030b4fc511eaa",
+    "bytes": 29033384
+  },
+  "metrics": {
+    "waypoints_total": 4,
+    "waypoints_reached": 4,
+    "reach_times_s": {
+      "1": 65.56,
+      "2": 76.9,
+      "3": 87.69,
+      "4": 99.08
+    },
+    "cross_track_max_m": 1.32,
+    "landed_disarmed_s": 84.92,
+    "landing_from_home_m": 0.311
+  },
+  "checks": [
+    {
+      "name": "waypoints_reached",
+      "measured": 4,
+      "limit": 4,
+      "unit": "count",
+      "verdict": "PASS"
+    },
+    {
+      "name": "cross_track_max",
+      "measured": 1.32,
+      "limit": 2.0,
+      "unit": "m",
+      "verdict": "PASS"
+    },
+    {
+      "name": "landed_and_disarmed",
+      "measured": 84.92,
+      "limit": 240.0,
+      "unit": "s",
+      "verdict": "PASS"
+    },
+    {
+      "name": "landing_from_home",
+      "measured": 0.311,
+      "limit": 1.5,
+      "unit": "m",
+      "verdict": "PASS"
+    }
+  ],
+  "verdict": "PASS"
+}

@@ -1,0 +1,201 @@
+{
+  "run_id": "q450-takeoff-20261203T002130Z-b61ce9",
+  "gate": "takeoff",
+  "design": "RF-Q450 survey quad",
+  "params_sha256": "b61ce9bb23412364b708ceb71fb9659e67764d27ffdce6eb9ddc48372d34e82f",
+  "started_utc": "2026-12-03T00:21:30+00:00",
+  "provenance": {
+    "simulator": "PX4 SITL with SIH (built-in rigid-body simulator)",
+    "px4_version": "v1.15.4",
+    "px4_patch": {
+      "diff_sha256": "ce23eb860650ca028118a26b9055d997fcd01d78bbb414ad8e259fc9fa0db788",
+      "files": [
+        "src/modules/simulation/simulator_sih/sih.cpp",
+        "src/modules/simulation/simulator_sih/sih.hpp"
+      ]
+    },
+    "sim_speed_factor": 1.0,
+    "airframe_file": "22100_rf_q450_sih",
+    "airframe_sha256": "341f00ad0d55df4c7beb37c362cd2cd89351ac2716d54ea3049b745bf58d664a",
+    "harness_params": {
+      "COM_RC_IN_MODE": 4,
+      "NAV_DLL_ACT": 0,
+      "SYS_FAILURE_EN": 1,
+      "COM_DISARM_LAND": 2.0
+    },
+    "thresholds": {
+      "target_alt_m": 10.0,
+      "alt_error_max_m": 0.5,
+      "time_to_95pct_max_s": 15.0,
+      "overshoot_max_m": 1.0,
+      "tilt_max_deg": 10.0
+    },
+    "thresholds_status": "ADOPTED by Abel 2026-12-03 (proposed 2026-12-02 before the first run)"
+  },
+  "flight_events": [
+    {
+      "t_wall_s": 0.0,
+      "event": "home position received"
+    },
+    {
+      "t_wall_s": 0.0,
+      "event": "param COM_RC_IN_MODE = 4"
+    },
+    {
+      "t_wall_s": 0.0,
+      "event": "param NAV_DLL_ACT = 0"
+    },
+    {
+      "t_wall_s": 0.0,
+      "event": "param SYS_FAILURE_EN = 1"
+    },
+    {
+      "t_wall_s": 0.0,
+      "event": "param COM_DISARM_LAND = 2.0"
+    },
+    {
+      "t_wall_s": 2.0,
+      "event": "param MIS_TAKEOFF_ALT = 10.0"
+    },
+    {
+      "t_wall_s": 2.02,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 4.03,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 6.04,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 8.06,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 10.09,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 12.1,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 14.11,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 16.13,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 18.15,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 20.17,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 22.2,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 24.21,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 26.23,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 28.26,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 30.27,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 32.3,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 34.31,
+      "event": "cmd 400 -> 1"
+    },
+    {
+      "t_wall_s": 36.32,
+      "event": "cmd 400 -> 0"
+    },
+    {
+      "t_wall_s": 36.33,
+      "event": "cmd 22 -> 0"
+    },
+    {
+      "t_wall_s": 49.51,
+      "event": "takeoff finished, holding"
+    },
+    {
+      "t_wall_s": 59.52,
+      "event": "cmd 21 -> 0"
+    }
+  ],
+  "context": {},
+  "ulog": {
+    "file": "px4/log/2026-12-03/00_21_31.ulg",
+    "sha256": "873c7675ed871dd3798b0be6b647744d106214c246751945809d8a0088db4e21",
+    "bytes": 19796203
+  },
+  "metrics": {
+    "t_takeoff_cmd_s": 36.91,
+    "time_to_95pct_s": 12.48,
+    "peak_alt_m": 9.87,
+    "overshoot_m": 0.0,
+    "final_alt_m": 9.77,
+    "final_alt_error_m": -0.23,
+    "tilt_max_deg": 2.92,
+    "tilt_on_ground_max_deg": 13.96
+  },
+  "checks": [
+    {
+      "name": "final_alt_error",
+      "measured": -0.23,
+      "limit": 0.5,
+      "unit": "m",
+      "verdict": "PASS"
+    },
+    {
+      "name": "time_to_95pct",
+      "measured": 12.48,
+      "limit": 15.0,
+      "unit": "s",
+      "verdict": "PASS"
+    },
+    {
+      "name": "overshoot",
+      "measured": 0.0,
+      "limit": 1.0,
+      "unit": "m",
+      "verdict": "PASS"
+    },
+    {
+      "name": "tilt_during_climb",
+      "measured": 2.92,
+      "limit": 10.0,
+      "unit": "deg",
+      "verdict": "PASS",
+      "note": "from liftoff (altitude above 0.1 m)"
+    },
+    {
+      "name": "tilt_on_ground",
+      "measured": 13.96,
+      "limit": null,
+      "unit": "deg",
+      "verdict": "INFO",
+      "note": "spool-up before liftoff, not graded"
+    }
+  ],
+  "verdict": "PASS"
+}

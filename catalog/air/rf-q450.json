@@ -1,0 +1,14 @@
+{
+  "name": "RF-Q450 survey quad",
+  "slug": "q450",
+  "class": "multirotor",
+  "note": "Example Phase 1 design. Generic 450-class parts; masses and motor limits are typical class values, not a specific product's datasheet. Simulation only.",
+  "frame": {"diagonal_mm": 450, "mass_g": 300, "body_mm": [160, 160, 70]},
+  "motors": {"count": 4, "name": "2212 920KV class", "kv": 920, "mass_g": 56, "max_power_w": 200},
+  "props": {"diameter_in": 10, "pitch_in": 4.5, "mass_g": 12, "ct": 0.11, "cq": 0.0072},
+  "battery": {"cells": 4, "capacity_mah": 5000, "mass_g": 520, "usable_fraction": 0.8},
+  "avionics_g": 150,
+  "payload_g": 0,
+  "efficiency": {"figure_of_merit": 0.6, "motor_esc": 0.75, "rpm_load_factor": 0.75},
+  "motor_time_constant_s": 0.05
+}
