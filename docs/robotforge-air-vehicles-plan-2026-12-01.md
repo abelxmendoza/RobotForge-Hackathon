@@ -7,11 +7,14 @@
 Every vehicle class runs the same pipeline:
 
 1. **Design** — a parametric model: geometry, mass, propulsion, power.
-2. **Simulate** — the design flies in PX4 SITL / Gazebo (or JSBSim where it fits better) before anything physical exists.
-3. **Gate** — the design must pass a published pass/fail test suite for its class. No gate pass, no "verified" label.
-4. **Evidence** — every performance number on the design card traces to a specific simulation run (the claims-audit pattern). Untraceable numbers get flagged, never smoothed.
+2. **Aerodynamics** — Open Reynolds (open-source agentic CFD, native Isaac Sim integration) runs the airflow study on the design: drag, cooling, and heating checks before the design ever flies in sim. A design that fails its CFD check goes back to Design, not forward to the gate.
+3. **Simulate** — the design flies in PX4 SITL / Gazebo (or JSBSim where it fits better) before anything physical exists.
+4. **Gate** — the design must pass a published pass/fail test suite for its class. No gate pass, no "verified" label.
+5. **Evidence** — every performance number on the design card traces to a specific simulation run (the claims-audit pattern). Untraceable numbers get flagged, never smoothed.
 
 The authorization-gate case study (a mission that cannot execute a critical step without explicit human release) applies across all classes as a mission-logic gate.
+
+**Tooling note — Open Reynolds (added December 9, 2026):** surfaced from Abel's December 8, 2026 quote post of Standard Physics' launch announcement; repo verified the same night at github.com/InviscidAI/OpenReynolds and re-checked with Firecrawl on December 9: an open-source CFD agent — describe airflow, cooling, heating, or water in plain English and it returns a solved, checked OpenFOAM case with the files; the repo reports validation against 88 published experiments, and it runs locally, hosted, or inside Isaac Sim, which puts it on the same sim side as RealmForge XR. It earns its place as the spine's Aerodynamics stage for every class, and it matters most in Phase 2 (fixed-wing), where cruise efficiency and stall behavior are aerodynamic questions before they are control questions. Status: named in the plan only — not yet cloned, run, or gated against a real design.
 
 ## Phase 1 — Multirotor drones (start here)
 
