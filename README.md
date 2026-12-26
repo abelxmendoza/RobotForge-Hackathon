@@ -4,18 +4,46 @@
 
 # RobotForge
 
-**Build, fix, modify, upgrade and simulate your robot before you spend a dollar.** Describe a robot, photograph it, or
-paste its parts list. **Muse Spark** turns it into an engineering spec, RobotForge
-checks it the way an engineer would, and its digital twin drives in Gazebo against
-ground truth. If the design doesn't add up, you find out before you buy parts.
+Describe a robot, photograph it, or paste its parts list. **Muse Spark** turns it
+into a draft engineering spec, RobotForge runs engineering checks on that spec,
+and a simulated version can be driven in Gazebo against ground truth. The point
+is to catch design problems in simulation before buying parts. Simulation
+results are not hardware results.
 
 **Try it:** https://robot-forge-hackathon.vercel.app ·
 **One-click demo:** https://robot-forge-hackathon.vercel.app/demo/ ·
 **Demo video:** [Watch the trailer on the live site](https://robot-forge-hackathon.vercel.app/#trailer)
 
+## Status (Dec 26, 2026)
+
+Built for the Meta Global AI Developer Hackathon and submitted November 4, 2026.
+Judging ended November 9, 2026; RobotForge did not win. Development has
+continued on `main` since the event. The live site linked above is the public
+demo; it may lag the newest commits on `main`, and this README update did not
+re-verify the live deployment.
+
+Recent work on `main`:
+
+- **Dec 9, 2026:** Open Reynolds added as the Aerodynamics (CFD) stage of the
+  air-vehicles spine.
+- **Dec 3, 2026:** air-vehicles phase 1 — a parametric quadcopter design tool
+  (`robotforge quad design`), a PX4 SITL gate suite (`robotforge quad gate`:
+  takeoff, hover, waypoint mission, one-motor-out containment, low-battery
+  return-to-launch, judged from each flight's ULog), and a design card that
+  labels every number MEASURED, INPUT, or UNTRACED. This is simulation only.
+  The first design, RF-Q450 (flown in PX4 SITL on Dec 2), passed the
+  motor-out and low-battery gates and failed the takeoff, hover, and mission
+  gates against their proposed thresholds, so its card says "Not verified."
+- **Dec 3, 2026:** a print-in-place robot page (TPU joints printed between
+  rigid shells) and a Budget humanoids page.
+
+Omega1, the robot that motivated this project, is manually remote-controlled
+and currently offline with hardware issues; nothing here claims it is
+autonomous.
+
 ## Digital twins across RobotForge and RealmForge
 
-The first milestone is a measured living-room twin in RealmForge XR, usable on desktop and in Quest VR. RobotForge owns editing, building and simulating Omega1 and other robots, with future humanoid and drone workflows. Darkstar Robotics connects the apps, tools and project results.
+The planned first milestone is a measured living-room twin in RealmForge XR, usable on desktop and in Quest VR; that twin is a roadmap item, not a finished feature. RobotForge covers editing, building and simulating Omega1 and other robots. A first air-vehicles (quadcopter) workflow landed Dec 3, 2026 (see Status above); humanoid work is earlier-stage. Darkstar Robotics is the planned connection point between the apps, tools and project results.
 
 - [Darkstar Robotics integration plan](docs/superpowers/plans/2026-11-29-darkstar-robotics.md)
 - [RealSense and LingBot-Map capture plan](docs/superpowers/plans/2026-11-29-realsense-lingbot-map.md)
@@ -131,15 +159,14 @@ October 26 – November 4, 2026**, for the Indie track (theme: *Push the Frontie
 
 The design was informed by an earlier open-source design prototype by the same author
 ([RobotForge](https://github.com/abelxmendoza/RobotForge), October 21, 2026), which is
-referenced as prior design exploration only. **All code in this repository was written
-during the event window**, and the demo showcases only functionality built here.
+referenced as prior design exploration only. **The hackathon submission was built
+during the event window**, and the submitted demo showcased only functionality
+built here. Work merged after November 4, 2026 (see Status above) is
+post-hackathon development and was not part of the judged submission.
 
 ## Status
 
-Submitted to the Meta Global AI Developer Hackathon on November 4, 2026.
-Judging concluded November 9, 2026; RobotForge was not among the winners.
-Development has continued since the event (most recent commits late
-November 2026).
+See "Status (Dec 26, 2026)" near the top of this README.
 
 ## Pipeline
 
